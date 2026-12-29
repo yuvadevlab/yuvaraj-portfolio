@@ -4,7 +4,7 @@ Personal portfolio for **Yuvaraj Pattabi**, Senior Software & AI Engineer (5+ ye
 
 - **Portfolio Contact:** `yuva6121@gmail.com`
 - **Git / Ecosystem Attribution:** `yuva.devlab@gmail.com`
-- **Production URL:** https://yuvaraj-portfolio-yuvadevlab.vercel.app
+- **Production URL:** https://yuvaraj-pattabi.vercel.app
 
 ## Stack
 
