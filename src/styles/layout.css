@@ -26,7 +26,7 @@
   }
 
   .pf-page {
-    padding-block: 3.5rem 5rem;
+    padding-block: 0 5rem;
   }
 
   .pf-eyebrow {
@@ -50,17 +50,38 @@
   }
 
   .pf-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 2rem;
+    margin-bottom: 2.5rem;
+    font-family: var(--pf-font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    text-transform: lowercase;
+    color: var(--muted-foreground);
+  }
+
+  .pf-breadcrumb-item {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: var(--pf-font-mono);
-    font-size: 0.76rem;
-    color: var(--pf-fg-muted);
-    margin-bottom: 1.75rem;
+  }
+
+  .pf-breadcrumb a {
+    color: var(--muted-foreground);
+    transition: color 0.18s ease;
   }
 
   .pf-breadcrumb a:hover {
-    color: var(--pf-fg);
+    color: var(--foreground);
+    text-decoration: underline;
+  }
+
+  .pf-breadcrumb-current {
+    color: var(--foreground);
   }
 
   .pf-btn {
@@ -334,7 +355,7 @@
     }
 
     .pf-page {
-      padding-block: 2.5rem 3.5rem;
+      padding-block: 0 3.5rem;
     }
 
     .pf-brand-role,

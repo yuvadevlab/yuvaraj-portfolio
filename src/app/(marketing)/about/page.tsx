@@ -9,7 +9,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ENGINEERING_PRINCIPLES, EXPERIENCE_TIMELINE } from "@/constants/experience";
 import { PortfolioRoute } from "@/constants/routes";
 import { InteractiveSkillsMatrix } from "@/features/home/components/InteractiveSkillsMatrix";
-import { buildBreadcrumbSchema, buildPersonSchema, JsonLdScript } from "@/lib/seo/json-ld";
+import { Breadcrumbs } from "@/features/layout/components/Breadcrumbs";
+import { buildPersonSchema, JsonLdScript } from "@/lib/seo/json-ld";
 import { ABOUT_COPY } from "@/lib/ui-copy/about";
 
 export const metadata: Metadata = {
@@ -22,18 +23,7 @@ export default function AboutPage() {
   return (
     <div className="pf-container pf-page">
       <JsonLdScript data={buildPersonSchema()} />
-      <JsonLdScript
-        data={buildBreadcrumbSchema([
-          { name: ABOUT_COPY.BREADCRUMB_HOME, path: PortfolioRoute.HOME },
-          { name: ABOUT_COPY.BREADCRUMB_CURRENT, path: PortfolioRoute.ABOUT },
-        ])}
-      />
-
-      <div className="pf-breadcrumb">
-        <Link href={PortfolioRoute.HOME}>{ABOUT_COPY.BREADCRUMB_HOME}</Link>
-        <span>/</span>
-        <span>{ABOUT_COPY.BREADCRUMB_CURRENT}</span>
-      </div>
+      <Breadcrumbs items={[{ label: ABOUT_COPY.BREADCRUMB_CURRENT, href: PortfolioRoute.ABOUT }]} />
 
       <section className="pf-bio-header">
         <span className="pf-eyebrow">{ABOUT_COPY.EYEBROW}</span>

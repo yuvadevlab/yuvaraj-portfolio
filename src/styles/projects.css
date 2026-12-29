@@ -298,6 +298,32 @@
     border-color: color-mix(in oklab, var(--teal) 45%, transparent);
   }
 
+  .pf-dg-stack {
+    width: 100%;
+    max-width: 20rem;
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .pf-dg-stack-pill {
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted-foreground);
+    padding: 0.5rem 0.625rem;
+    text-align: center;
+    font-family: var(--pf-font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+
+  .pf-dg-stack-pill-accent {
+    border-color: color-mix(in oklab, var(--teal) 50%, transparent);
+    background: var(--teal-soft);
+    color: var(--teal-ink);
+  }
+
   .pf-dg-mono-fg {
     font-family: var(--pf-font-mono);
     font-size: 0.74rem;
@@ -325,8 +351,10 @@
 
   .pf-dg-legend {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 1rem;
-    padding-left: 0.75rem;
+    padding: 0 0.75rem;
   }
 
   .pf-filter-bar {

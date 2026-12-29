@@ -7,8 +7,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PortfolioRoute } from "@/constants/routes";
+import { Breadcrumbs } from "@/features/layout/components/Breadcrumbs";
 import { ProjectsCatalogClient } from "@/features/projects/components/ProjectsCatalogClient";
-import { buildBreadcrumbSchema, JsonLdScript } from "@/lib/seo/json-ld";
 import { PROJECTS_COPY } from "@/lib/ui-copy/projects";
 
 export const metadata: Metadata = {
@@ -20,18 +20,9 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <div className="pf-container pf-page">
-      <JsonLdScript
-        data={buildBreadcrumbSchema([
-          { name: PROJECTS_COPY.BREADCRUMB_HOME, path: PortfolioRoute.HOME },
-          { name: PROJECTS_COPY.BREADCRUMB_CURRENT, path: PortfolioRoute.PROJECTS },
-        ])}
+      <Breadcrumbs
+        items={[{ label: PROJECTS_COPY.BREADCRUMB_CURRENT, href: PortfolioRoute.PROJECTS }]}
       />
-
-      <div className="pf-breadcrumb">
-        <Link href={PortfolioRoute.HOME}>{PROJECTS_COPY.BREADCRUMB_HOME}</Link>
-        <span>/</span>
-        <span>{PROJECTS_COPY.BREADCRUMB_CURRENT}</span>
-      </div>
 
       <section className="pf-arch-intro">
         <span className="pf-eyebrow">{PROJECTS_COPY.EYEBROW}</span>

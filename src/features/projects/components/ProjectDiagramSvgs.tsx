@@ -3,107 +3,183 @@
  * @description Compact animated SVG diagrams for AI Studio, FinAI, and QuantAI project cards.
  */
 
-/** AI Gateway routing diagram with curved animated teal connectors. */
+const MONO = "var(--pf-font-mono)";
+
+function DiagramBox({
+  x,
+  y,
+  w,
+  h,
+  title,
+  sub,
+  accent = false,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  title: string;
+  sub?: string;
+  accent?: boolean;
+}) {
+  const cx = x + w / 2;
+  const stroke = accent ? "var(--teal)" : "var(--border)";
+  const titleFill = accent ? "var(--teal-ink)" : "var(--foreground)";
+  return (
+    <g>
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx={sub ? 12 : 10}
+        fill="var(--card)"
+        stroke={stroke}
+        strokeWidth={accent ? 1.4 : 1}
+      />
+      <text
+        x={cx}
+        y={sub ? y + h / 2 - 2 : y + h / 2 + 4}
+        textAnchor="middle"
+        fill={titleFill}
+        fontSize={accent ? "10.5" : "10"}
+        fontWeight={accent ? "600" : "500"}
+        fontFamily={MONO}
+      >
+        {title}
+      </text>
+      {sub && (
+        <text
+          x={cx}
+          y={y + h / 2 + 10}
+          textAnchor="middle"
+          fill="var(--muted-foreground)"
+          fontSize="8.5"
+          fontFamily={MONO}
+        >
+          {sub}
+        </text>
+      )}
+    </g>
+  );
+}
+
+/** AI Gateway request lifecycle: caller -> gateway -> Portal auth & Studio resolve -> models/SSE. */
 export function AiStudioDiagram() {
   return (
     <svg viewBox="0 0 420 156" className="pf-dg-svg" aria-hidden="true">
-      <rect
-        x="10"
-        y="58"
-        width="82"
-        height="38"
-        rx="10"
-        fill="var(--card)"
-        stroke="var(--border)"
-      />
-      <text
-        x="51"
-        y="81"
-        textAnchor="middle"
-        fill="var(--foreground)"
-        fontSize="11"
-        fontFamily="var(--pf-font-mono)"
-      >
-        request
-      </text>
+      <DiagramBox x={6} y={56} w={86} h={44} title="request" sub="app · sse" />
 
       <path
-        d="M92 77 H132"
+        d="M92 78 H134"
         fill="none"
         stroke="var(--teal)"
         strokeWidth="1.5"
         className="pf-flow-line"
       />
 
-      <rect
-        x="132"
-        y="54"
-        width="124"
-        height="46"
-        rx="12"
-        fill="var(--card)"
-        stroke="var(--teal)"
-        strokeWidth="1.4"
-      />
-      <text
-        x="194"
-        y="81"
-        textAnchor="middle"
-        fill="var(--teal-ink)"
-        fontSize="11"
-        fontWeight="600"
-        fontFamily="var(--pf-font-mono)"
-      >
-        gateway :8002
-      </text>
-
+      <DiagramBox x={134} y={6} w={128} h={38} title="portal :4000" sub="jwks · dlk_*" />
       <path
-        d="M256 77 C286 77, 286 30, 316 30"
-        fill="none"
-        stroke="var(--teal)"
-        strokeWidth="1.5"
-        className="pf-flow-line"
-      />
-      <path
-        d="M256 77 H316"
-        fill="none"
-        stroke="var(--teal)"
-        strokeWidth="1.5"
-        className="pf-flow-line"
-      />
-      <path
-        d="M256 77 C286 77, 286 124, 316 124"
+        d="M198 56 V44"
         fill="none"
         stroke="var(--teal)"
         strokeWidth="1.5"
         className="pf-flow-line"
       />
 
-      {[
-        { y: 12, label: "model a" },
-        { y: 59, label: "model b" },
-        { y: 106, label: "model c" },
-      ].map((model) => (
-        <g key={model.label} transform={`translate(316, ${model.y})`}>
-          <rect width="92" height="36" rx="10" fill="var(--card)" stroke="var(--border)" />
-          <text
-            x="46"
-            y="22"
-            textAnchor="middle"
-            fill="var(--foreground)"
-            fontSize="10.5"
-            fontFamily="var(--pf-font-mono)"
-          >
-            {model.label}
-          </text>
-        </g>
-      ))}
+      <DiagramBox x={134} y={56} w={128} h={44} title="gateway :8002" sub="stream · mcp" accent />
+
+      <path
+        d="M198 100 V112"
+        fill="none"
+        stroke="var(--teal)"
+        strokeWidth="1.5"
+        className="pf-flow-line"
+      />
+      <DiagramBox x={134} y={112} w={128} h={38} title="studio :4002" sub="profiles · byok" />
+
+      <path
+        d="M262 78 C289 78, 289 30, 316 30"
+        fill="none"
+        stroke="var(--teal)"
+        strokeWidth="1.5"
+        className="pf-flow-line"
+      />
+      <path
+        d="M262 78 H316"
+        fill="none"
+        stroke="var(--teal)"
+        strokeWidth="1.5"
+        className="pf-flow-line"
+      />
+      <path
+        d="M262 78 C289 78, 289 126, 316 126"
+        fill="none"
+        stroke="var(--teal)"
+        strokeWidth="1.5"
+        className="pf-flow-line"
+      />
+
+      <DiagramBox x={316} y={12} w={96} h={36} title="model a" />
+      <DiagramBox x={316} y={60} w={96} h={36} title="model b" />
+      <DiagramBox x={316} y={108} w={96} h={36} title="model c" />
     </svg>
   );
 }
 
-/** FinAI actuals-to-forecast chart with shaded confidence band. */
+/** FinAI dual-path flow: manual form writes directly; chat routes through Gateway -> /mcp -> 2-phase confirm. */
 export function FinAiDiagram() {
+  return (
+    <svg viewBox="0 0 420 156" className="pf-dg-svg" aria-hidden="true">
+      <DiagramBox x={6} y={18} w={96} h={42} title="form entry" sub="manual ui" />
+      <path
+        d="M102 39 H304"
+        fill="none"
+        stroke="var(--teal)"
+        strokeWidth="1.5"
+        className="pf-flow-line"
+      />
+      <DiagramBox x={304} y={18} w={106} h={42} title="fin-ai :4001" sub="ledger write" />
+
+      <DiagramBox x={6} y={94} w={96} h={42} title={'"spent ₹450"'} sub="chat ui" />
+      <path
+        d="M102 115 H116"
+        fill="none"
+        stroke="var(--teal)"
+        strokeWidth="1.5"
+        className="pf-flow-line"
+      />
+      <DiagramBox x={116} y={94} w={96} h={42} title="gateway :8002" sub="sse · llm" accent />
+      <path
+        d="M212 115 H226"
+        fill="none"
+        stroke="var(--teal)"
+        strokeWidth="1.5"
+        className="pf-flow-line"
+      />
+      <DiagramBox x={226} y={94} w={64} h={42} title="/mcp" sub="propose" accent />
+      <path
+        d="M290 115 H304"
+        fill="none"
+        stroke="var(--teal)"
+        strokeWidth="1.5"
+        className="pf-flow-line"
+      />
+      <DiagramBox x={304} y={94} w={106} h={42} title="✓ confirm" sub="2-phase hitl" accent />
+
+      <path
+        d="M357 94 V60"
+        fill="none"
+        stroke="var(--teal)"
+        strokeWidth="1.5"
+        className="pf-flow-line"
+      />
+    </svg>
+  );
+}
+
+/** QuantAI actuals-to-forecast chart driven by the Python compute engine (:8003). */
+export function QuantAiDiagram() {
   return (
     <div className="pf-dg-chart-wrap">
       <svg viewBox="0 0 380 128" className="pf-dg-svg" aria-hidden="true">
@@ -142,92 +218,5 @@ export function FinAiDiagram() {
         <span className="pf-dg-mono-teal">┄ forecast</span>
       </div>
     </div>
-  );
-}
-
-/** QuantAI polyglot pipeline diagram with animated teal connectors. */
-export function QuantAiDiagram() {
-  return (
-    <svg viewBox="0 0 420 132" className="pf-dg-svg" aria-hidden="true">
-      <rect
-        x="14"
-        y="42"
-        width="102"
-        height="48"
-        rx="12"
-        fill="var(--card)"
-        stroke="var(--border)"
-      />
-      <text
-        x="65"
-        y="70"
-        textAnchor="middle"
-        fill="var(--foreground)"
-        fontSize="12"
-        fontWeight="600"
-        fontFamily="var(--pf-font-mono)"
-      >
-        next.js
-      </text>
-
-      <path
-        d="M116 66 H158"
-        fill="none"
-        stroke="var(--teal)"
-        strokeWidth="1.6"
-        className="pf-flow-line"
-      />
-
-      <rect
-        x="158"
-        y="42"
-        width="84"
-        height="48"
-        rx="12"
-        fill="var(--card)"
-        stroke="var(--border)"
-      />
-      <text
-        x="200"
-        y="70"
-        textAnchor="middle"
-        fill="var(--foreground)"
-        fontSize="12"
-        fontWeight="600"
-        fontFamily="var(--pf-font-mono)"
-      >
-        api
-      </text>
-
-      <path
-        d="M242 66 H282"
-        fill="none"
-        stroke="var(--teal)"
-        strokeWidth="1.6"
-        className="pf-flow-line"
-      />
-
-      <rect
-        x="282"
-        y="42"
-        width="124"
-        height="48"
-        rx="12"
-        fill="var(--card)"
-        stroke="var(--teal)"
-        strokeWidth="1.5"
-      />
-      <text
-        x="344"
-        y="70"
-        textAnchor="middle"
-        fill="var(--teal-ink)"
-        fontSize="12"
-        fontWeight="600"
-        fontFamily="var(--pf-font-mono)"
-      >
-        python :8003
-      </text>
-    </svg>
   );
 }

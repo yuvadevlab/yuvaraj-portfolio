@@ -62,11 +62,12 @@ export const PROJECTS_CATALOG: readonly ProjectMeta[] = [
     name: "devlab-portal",
     category: ProjectCategory.PLATFORM,
     status: ProjectStatus.LIVE,
-    summary: "Centralized RS256 JWKS SSO, multi-app control plane, and access-request management.",
+    summary:
+      "Centralized OIDC/RS256 JWKS identity provider, multi-tenant RBAC console, and SHA-256 dlk_* API key control plane.",
     detail:
-      "The identity and control-plane core for the entire Yuva DevLab ecosystem — unifying asymmetric RS256 JWKS single sign-on, app registry, admin workflows, and centralized access requests with free Resend and Discord notifications.",
-    tags: ["RS256 JWKS", "Next.js 15", "NestJS", "PostgreSQL"],
-    services: ["Web :3000", "API :4000", "Neon DB"],
+      "The Identity Provider (IdP) and control plane for the Yuva DevLab ecosystem — issuing 2048-bit RS256 JWTs with thumbprint kid rotation, managing multi-tenant RBAC and allowedApps, syncing RegisteredApp lifecycle updates to AI Studio, and issuing SHA-256 hashed dlk_* M2M API keys.",
+    tags: ["OIDC · RS256", "NestJS 11", "dlk_* Keys", "Prisma 7"],
+    services: ["portal-web", "portal-api", "Neon DB"],
     liveUrl: "https://portal-staging-yuvadevlab.vercel.app",
     repoUrl: "https://github.com/yuvadevlab/devlab-portal",
     featured: true,
@@ -79,11 +80,11 @@ export const PROJECTS_CATALOG: readonly ProjectMeta[] = [
     category: ProjectCategory.AI_SYSTEMS,
     status: ProjectStatus.LIVE,
     summary:
-      "Unified AI Gateway (:8002), multi-provider LLM routing, BYOK encryption, and telemetry.",
+      "Unified AI Gateway with versioned AI profiles, AES-256-GCM BYOK vault, and batched run telemetry.",
     detail:
-      "A centralized AI infrastructure layer that decouples consumer applications from model provider SDKs — offering encrypted BYOK key vaults, unified OpenAI-compatible routing, rate limiting, and request observability.",
-    tags: ["AI Gateway :8002", "BYOK", "LLM Routing", "Redis"],
-    services: ["Web :3002", "API :4002", "Gateway :8002"],
+      "Centralized AI control plane and SSE streaming gateway decoupling consumer apps from provider SDKs — validating Portal RS256 JWTs and dlk_* M2M keys, decrypting provider keys via AES-256-GCM, routing across OpenAI/Anthropic/Gemini/Groq/Ollama with fallback chains, and ingesting AgentRun, LlmAttempt, and ToolExecution telemetry.",
+    tags: ["AI Gateway", "AES-256-GCM", "AI Profiles", "Telemetry"],
+    services: ["studio-web", "studio-api", "ai-gateway"],
     liveUrl: "https://ai-studio-staging-yuvadevlab.vercel.app",
     repoUrl: "https://github.com/yuvadevlab/devlab-ai-studio",
     featured: true,
@@ -96,11 +97,11 @@ export const PROJECTS_CATALOG: readonly ProjectMeta[] = [
     category: ProjectCategory.FULL_STACK,
     status: ProjectStatus.LIVE,
     summary:
-      "AI-powered personal finance platform with forecasting, analytics, and multi-service backend.",
+      "Agentic personal finance platform with double-entry integer-cent ledger, two-phase AI approvals, and MCP tools.",
     detail:
-      "End-to-end personal finance intelligence pairing interactive dashboards, cashflow forecasting, and AI-assisted insights on top of shared domain packages, Portal SSO, and the unified AI Gateway.",
-    tags: ["Next.js", "Forecasting", "Prisma", "AI Gateway"],
-    services: ["Web :3001", "API :4001", "Neon DB"],
+      "Personal and family wealth intelligence built on a pure zero-I/O math core (@fin-ai/finance-engine), double-entry integer-cent bookkeeping, and an SSE AI Financial Advisor. Mutating actions follow a strict two-phase human-in-the-loop confirmation protocol, alongside a workspace-scoped MCP JSON-RPC endpoint (POST /mcp).",
+    tags: ["Agentic Finance", "MCP Tools", "2-Phase Confirm", "AI Gateway"],
+    services: ["fin-ai-web", "fin-ai-api", "Neon DB"],
     liveUrl: "https://fin-ai-staging-yuvadevlab.vercel.app",
     repoUrl: "https://github.com/yuvadevlab/fin-ai",
     featured: true,
@@ -113,11 +114,11 @@ export const PROJECTS_CATALOG: readonly ProjectMeta[] = [
     category: ProjectCategory.AI_SYSTEMS,
     status: ProjectStatus.LIVE,
     summary:
-      "Quantitative research and prediction platform bridging Next.js, Node API, and Python engine.",
+      "Indian-market research workstation bridging Next.js, NestJS API, and a FastAPI quant engine.",
     detail:
-      "A polyglot research system separating interactive visualization (Next.js) and orchestration (Node API) from a dedicated Python quantitative compute service (:8003) deployed independently on Cloud Run.",
-    tags: ["Next.js", "Node API", "Python :8003", "Cloud Run"],
-    services: ["Web :3003", "API :4003", "Engine :8003"],
+      "A polyglot research workstation combining delayed public market context, a PostgreSQL prediction lifecycle ledger, and explicit DataFreshness states. A dedicated Python FastAPI quant-engine computes EMA, ATR, setup scans, Black-76 options Greeks, IV solving, and scenario backtests, with read-only MCP and AI explanations via AI Studio Gateway.",
+    tags: ["FastAPI", "Black-76", "NestJS", "MCP"],
+    services: ["quant-ai-web", "quant-ai-api", "quant-engine"],
     liveUrl: "https://quant-ai-staging-yuvadevlab.vercel.app",
     repoUrl: "https://github.com/yuvadevlab/quant-ai",
     featured: true,
@@ -130,10 +131,10 @@ export const PROJECTS_CATALOG: readonly ProjectMeta[] = [
     category: ProjectCategory.PACKAGES,
     status: ProjectStatus.PUBLISHED,
     summary:
-      "Published npm foundations: design tokens, pure CSS UI primitives, auth SDKs, and agent UI.",
+      "20 published npm packages across design tokens, pure CSS UI, auth SDKs, resilience, and AI/RAG primitives.",
     detail:
-      "The shared package ecosystem published to npm under @yuva-devlab/* — providing zero-env-coupling design tokens, W3C cascade-layer UI primitives, RS256 auth client/server SDKs, and composable agent chat interfaces.",
-    tags: ["Tokens", "Pure CSS UI", "Auth SDKs", "Agent UI"],
+      "Core shared packages powering the ecosystem: @yuva-devlab/auth-client, auth-server, auth-py, ui, tokens, agent-ui, logger, errors, and resilience — plus live ui-docs and ui-storybook showcases.",
+    tags: ["20 Packages", "Pure CSS UI", "Auth SDKs", "Resilience"],
     services: ["@yuva-devlab/ui", "@yuva-devlab/tokens", "@yuva-devlab/auth-*"],
     liveUrl: null,
     repoUrl: "https://github.com/yuvadevlab/devlab-shared",

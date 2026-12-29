@@ -4,12 +4,11 @@
  */
 
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PortfolioRoute } from "@/constants/routes";
 import { SITE_CONFIG } from "@/constants/site";
 import { ContactForm } from "@/features/contact/components/ContactForm";
 import { CopyEmailButton } from "@/features/contact/components/CopyEmailButton";
-import { buildBreadcrumbSchema, JsonLdScript } from "@/lib/seo/json-ld";
+import { Breadcrumbs } from "@/features/layout/components/Breadcrumbs";
 import { CONTACT_COPY } from "@/lib/ui-copy/contact";
 
 export const metadata: Metadata = {
@@ -21,18 +20,9 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="pf-container pf-page">
-      <JsonLdScript
-        data={buildBreadcrumbSchema([
-          { name: CONTACT_COPY.BREADCRUMB_HOME, path: PortfolioRoute.HOME },
-          { name: CONTACT_COPY.BREADCRUMB_CURRENT, path: PortfolioRoute.CONTACT },
-        ])}
+      <Breadcrumbs
+        items={[{ label: CONTACT_COPY.BREADCRUMB_CURRENT, href: PortfolioRoute.CONTACT }]}
       />
-
-      <div className="pf-breadcrumb">
-        <Link href={PortfolioRoute.HOME}>{CONTACT_COPY.BREADCRUMB_HOME}</Link>
-        <span>/</span>
-        <span>{CONTACT_COPY.BREADCRUMB_CURRENT}</span>
-      </div>
 
       <div className="pf-contact-grid">
         <div className="pf-contact-intro">
