@@ -50,23 +50,25 @@ export function ProjectDiagram({ slug }: { slug: ProjectSlug }) {
   if (slug === ProjectSlug.QUANT_AI) return <QuantAiDiagram />;
 
   return (
-    <div className="pf-dg-portal">
-      <div className="pf-dg-services">
-        {[
-          "@yuva-devlab/tokens",
-          "@yuva-devlab/auth-client",
-          "@yuva-devlab/auth-server",
-          "@yuva-devlab/agent-ui",
-        ].map((pkg, idx) => (
+    <div className="pf-dg-stack" aria-hidden="true">
+      {[
+        { name: "tokens", accent: true, left: "0px", right: "36px" },
+        { name: "auth-client", accent: false, left: "12px", right: "24px" },
+        { name: "auth-server", accent: false, left: "24px", right: "12px" },
+        { name: "agent-ui", accent: false, left: "36px", right: "0px" },
+      ].map((pkg) => (
+        <div
+          key={pkg.name}
+          className="pf-dg-stack-row"
+          style={{ marginLeft: pkg.left, marginRight: pkg.right }}
+        >
           <div
-            key={pkg}
-            className={`pf-dg-service-row${idx === 0 ? " pf-dg-service-row-accent" : ""}`}
+            className={pkg.accent ? "pf-dg-stack-pill pf-dg-stack-pill-accent" : "pf-dg-stack-pill"}
           >
-            <span className={idx === 0 ? "pf-dg-mono-teal" : "pf-dg-mono-fg"}>{pkg}</span>
-            <span className="pf-dg-mono-muted">{idx === 0 ? "foundation" : "package"}</span>
+            {pkg.name}
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
   );
 }

@@ -5,9 +5,9 @@
   "type": "module",
   "author": "yuva.devlab@gmail.com",
   "scripts": {
-    "dev": "next dev -p 3005",
+    "dev": "next dev -p 3000",
     "build": "next build",
-    "start": "next start -p 3005",
+    "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix --max-warnings=0",
@@ -28,8 +28,8 @@
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@yuva-devlab/tokens": "^3.0.0",
-    "@yuva-devlab/ui": "^8.0.0",
+    "@yuva-devlab/tokens": "^3.1.0",
+    "@yuva-devlab/ui": "^9.0.0",
     "lucide-react": "^0.475.0",
     "next": "^15.5.29",
     "react": "^19.0.0",

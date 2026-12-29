@@ -7,8 +7,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PortfolioRoute } from "@/constants/routes";
+import { Breadcrumbs } from "@/features/layout/components/Breadcrumbs";
 import { ProjectsCatalogClient } from "@/features/projects/components/ProjectsCatalogClient";
-import { buildBreadcrumbSchema, JsonLdScript } from "@/lib/seo/json-ld";
 import { PROJECTS_COPY } from "@/lib/ui-copy/projects";
 
 export const metadata: Metadata = {
@@ -20,41 +20,37 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <div className="pf-container pf-page">
-      <JsonLdScript
-        data={buildBreadcrumbSchema([
-          { name: PROJECTS_COPY.BREADCRUMB_HOME, path: PortfolioRoute.HOME },
-          { name: PROJECTS_COPY.BREADCRUMB_CURRENT, path: PortfolioRoute.PROJECTS },
-        ])}
+      <Breadcrumbs
+        items={[{ label: PROJECTS_COPY.BREADCRUMB_CURRENT, href: PortfolioRoute.PROJECTS }]}
       />
 
-      <div className="pf-breadcrumb">
-        <Link href={PortfolioRoute.HOME}>{PROJECTS_COPY.BREADCRUMB_HOME}</Link>
-        <span>/</span>
-        <span>{PROJECTS_COPY.BREADCRUMB_CURRENT}</span>
-      </div>
+      <header className="pf-projects-hero">
+        <div className="pf-projects-hero-grid">
+          <div className="pf-projects-hero-main">
+            <span className="pf-eyebrow pf-eyebrow-dash">{PROJECTS_COPY.EYEBROW}</span>
+            <h1 className="pf-projects-title">
+              {PROJECTS_COPY.HEADING_LINE_ONE}
+              <span className="pf-projects-title-muted">{PROJECTS_COPY.HEADING_LINE_TWO}</span>
+            </h1>
+          </div>
+          <p className="pf-projects-subtitle">{PROJECTS_COPY.SUBTITLE}</p>
+        </div>
+      </header>
 
-      <section className="pf-arch-intro">
-        <span className="pf-eyebrow">{PROJECTS_COPY.EYEBROW}</span>
-        <h1>{PROJECTS_COPY.HEADING}</h1>
-        <p>{PROJECTS_COPY.SUBTITLE}</p>
-      </section>
-
-      <div style={{ marginTop: "2.5rem" }}>
+      <div className="pf-projects-catalog">
         <ProjectsCatalogClient />
       </div>
 
-      <section className="pf-cta-banner">
+      <section className="pf-projects-endnote">
         <div>
-          <span className="pf-eyebrow">{PROJECTS_COPY.ENDNOTE_EYEBROW}</span>
+          <span className="pf-eyebrow pf-eyebrow-dash">{PROJECTS_COPY.ENDNOTE_EYEBROW}</span>
           <h2>{PROJECTS_COPY.ENDNOTE_HEADING}</h2>
           <p>{PROJECTS_COPY.ENDNOTE_BODY}</p>
         </div>
-        <div className="pf-cta-actions">
-          <Link href={PortfolioRoute.ARCHITECTURE} className="pf-btn pf-btn-outline">
-            {PROJECTS_COPY.ENDNOTE_CTA}
-            <ArrowRight size={15} />
-          </Link>
-        </div>
+        <Link href={PortfolioRoute.ARCHITECTURE} className="pf-btn pf-btn-outline">
+          {PROJECTS_COPY.ENDNOTE_CTA}
+          <ArrowRight size={15} />
+        </Link>
       </section>
     </div>
   );

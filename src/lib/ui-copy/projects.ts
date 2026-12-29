@@ -10,7 +10,8 @@ export const PROJECTS_COPY = {
   BREADCRUMB_HOME: "Home",
   BREADCRUMB_CURRENT: "Projects",
   EYEBROW: "A CONNECTED BODY OF WORK",
-  HEADING: "Projects & systems.",
+  HEADING_LINE_ONE: "Projects",
+  HEADING_LINE_TWO: "& systems.",
   SUBTITLE:
     "Every product solves a focused problem. Shared identity, AI routing, and pure CSS foundations eliminate friction across the whole ecosystem.",
   FILTER_GROUP_ARIA: "Filter projects by category",
@@ -20,10 +21,10 @@ export const PROJECTS_COPY = {
   CARD_LIVE: "Live",
   CARD_REPO: "Repo",
   CARD_CASE_STUDY: "Read case study",
-  ENDNOTE_EYEBROW: "SHARED FOUNDATIONS",
-  ENDNOTE_HEADING: "One platform, zero duplicated plumbing.",
+  ENDNOTE_EYEBROW: "THE CONNECTIVE TISSUE",
+  ENDNOTE_HEADING: "Shared foundations, not shared friction.",
   ENDNOTE_BODY:
     "Identity, model routing, design tokens, and CI/CD safety checks are engineered once and consumed uniformly across apps.",
-  ENDNOTE_CTA: "Explore Architecture",
+  ENDNOTE_CTA: "Explore the architecture",
   EMPTY_STATE: "No projects matched this category.",
 } as const;

@@ -1,2 +1,5 @@
+minimumReleaseAgeExclude:
+  - "@yuva-devlab/tokens@3.1.0"
+  - "@yuva-devlab/ui@9.0.0"
 overrides:
   react-resizable-panels: "4.6.5"

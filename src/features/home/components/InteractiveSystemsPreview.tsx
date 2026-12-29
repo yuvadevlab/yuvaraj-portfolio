@@ -27,7 +27,7 @@ const SYSTEM_MAP_NODES: readonly SystemMapNode[] = [
     title: "Portal SSO",
     subtitle: "RS256 · JWKS",
     description:
-      "Centralized asymmetric SSO, app registry, and access-request workflows powering 4 apps.",
+      "OIDC/RS256 identity provider, multi-tenant RBAC console, and SHA-256 dlk_* API key control plane.",
     left: "50%",
     top: "10.75%",
   },
@@ -35,24 +35,26 @@ const SYSTEM_MAP_NODES: readonly SystemMapNode[] = [
     slug: ProjectSlug.DEVLAB_AI_STUDIO,
     title: "AI Gateway",
     subtitle: ":8002",
-    description: "Multi-provider LLM routing with BYOK encryption and observability.",
+    description:
+      "SSE streaming gateway with versioned AI profiles, AES-256-GCM BYOK vault, and run telemetry.",
     left: "50%",
     top: "38.17%",
   },
   {
     slug: ProjectSlug.FIN_AI,
     title: "FinAI",
-    subtitle: "forecasting",
+    subtitle: "agentic · MCP",
     description:
-      "Personal finance intelligence combining cashflow forecasting and multi-service APIs.",
+      "Agentic finance with double-entry ledger, two-phase AI approvals, and MCP JSON-RPC tools.",
     left: "19.5%",
     top: "65.59%",
   },
   {
     slug: ProjectSlug.QUANT_AI,
     title: "QuantAI",
-    subtitle: "engine :8003",
-    description: "Quantitative research web app, NestJS API, and isolated Python compute engine.",
+    subtitle: "engine :8004",
+    description:
+      "Indian-market research workstation, prediction ledger, and FastAPI Black-76 compute engine.",
     left: "80.5%",
     top: "65.59%",
   },
@@ -60,7 +62,8 @@ const SYSTEM_MAP_NODES: readonly SystemMapNode[] = [
     slug: ProjectSlug.DEVLAB_SHARED,
     title: "Design System",
     subtitle: "devlab-shared",
-    description: "Shared tokens, auth-client, auth-server and agent-ui packages.",
+    description:
+      "20 published packages: tokens, pure CSS UI, auth SDKs, Pino logger, resilience, and agent-ui.",
     left: "50%",
     top: "90.32%",
   },

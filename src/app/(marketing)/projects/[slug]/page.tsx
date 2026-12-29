@@ -1,6 +1,6 @@
 /**
  * @file page.tsx
- * @description Statically generated engineering case-study page for each project slug.
+ * @description Statically generated Lovable-matched case-study page for each project slug.
  */
 
 import type { Metadata } from "next";
@@ -9,8 +9,12 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { findProjectBySlug, PROJECTS_CATALOG } from "@/constants/projects";
 import { buildProjectRoute, PortfolioRoute } from "@/constants/routes";
+import { Breadcrumbs } from "@/features/layout/components/Breadcrumbs";
+import { CaseStudyArchFlow } from "@/features/projects/components/CaseStudyArchFlow";
+import { CaseStudyToc } from "@/features/projects/components/CaseStudyToc";
+import { ProjectDiagram } from "@/features/projects/components/ProjectDiagram";
 import { ReadingProgress } from "@/features/projects/components/ReadingProgress";
-import { buildBreadcrumbSchema, buildProjectSchema, JsonLdScript } from "@/lib/seo/json-ld";
+import { buildProjectSchema, JsonLdScript } from "@/lib/seo/json-ld";
 import { CASE_STUDY_LABELS, CASE_STUDY_NARRATIVES } from "@/lib/ui-copy/case-studies";
 
 export function generateStaticParams() {
@@ -32,6 +36,14 @@ export async function generateMetadata({
   };
 }
 
+const TOC_SECTIONS = [
+  { id: "problem", label: CASE_STUDY_LABELS.SECTION_PROBLEM_LABEL },
+  { id: "constraints", label: CASE_STUDY_LABELS.SECTION_CONSTRAINTS_LABEL },
+  { id: "architecture", label: CASE_STUDY_LABELS.SECTION_ARCH_LABEL },
+  { id: "decisions", label: CASE_STUDY_LABELS.SECTION_DECISIONS_LABEL },
+  { id: "outcomes", label: CASE_STUDY_LABELS.SECTION_OUTCOMES_LABEL },
+] as const;
+
 export default async function ProjectCaseStudyPage({
   params,
 }: {
@@ -49,82 +61,84 @@ export default async function ProjectCaseStudyPage({
     <div className="pf-container pf-page">
       <ReadingProgress />
       <JsonLdScript data={buildProjectSchema(project)} />
-      <JsonLdScript
-        data={buildBreadcrumbSchema([
-          { name: CASE_STUDY_LABELS.BREADCRUMB_HOME, path: PortfolioRoute.HOME },
-          { name: CASE_STUDY_LABELS.BREADCRUMB_PROJECTS, path: PortfolioRoute.PROJECTS },
-          { name: project.name, path: buildProjectRoute(project.slug) },
-        ])}
+      <Breadcrumbs
+        items={[
+          { label: CASE_STUDY_LABELS.BREADCRUMB_PROJECTS, href: PortfolioRoute.PROJECTS },
+          { label: project.name, href: buildProjectRoute(project.slug) },
+        ]}
       />
 
-      <div className="pf-breadcrumb">
-        <Link href={PortfolioRoute.HOME}>{CASE_STUDY_LABELS.BREADCRUMB_HOME}</Link>
-        <span>/</span>
-        <Link href={PortfolioRoute.PROJECTS}>{CASE_STUDY_LABELS.BREADCRUMB_PROJECTS}</Link>
-        <span>/</span>
-        <span>{project.name}</span>
+      <header className="pf-case-hero">
+        <div className="pf-case-hero-inner">
+          <div className="pf-case-meta-row">
+            <span className="pf-case-pill-accent">
+              {project.category} · {CASE_STUDY_LABELS.BADGE_SUFFIX}
+            </span>
+            <span className="pf-case-pill-neutral">
+              {CASE_STUDY_LABELS.INDEX_PREFIX} {project.indexLabel} {CASE_STUDY_LABELS.INDEX_SUFFIX}
+            </span>
+          </div>
+
+          <div className="pf-case-title-row">
+            <h1 className="pf-case-title">{project.name}</h1>
+            <div className="pf-case-title-actions">
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="pf-btn pf-btn-outline pf-btn-compact"
+              >
+                {CASE_STUDY_LABELS.REPO_CTA}
+                <ArrowUpRight size={14} />
+              </a>
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pf-btn pf-btn-outline pf-btn-compact"
+                >
+                  {CASE_STUDY_LABELS.LIVE_CTA}
+                  <ArrowUpRight size={14} />
+                </a>
+              ) : null}
+            </div>
+          </div>
+
+          <p className="pf-case-detail">{project.detail}</p>
+
+          <div className="pf-case-actions">
+            <Link href={PortfolioRoute.ARCHITECTURE} className="pf-btn pf-btn-primary">
+              {CASE_STUDY_LABELS.VIEW_ARCH_CTA}
+              <ArrowUpRight size={15} />
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <div className="pf-case-summary-card">
+        <dl className="pf-case-dl">
+          <div>
+            <dt>{CASE_STUDY_LABELS.ROLE_LABEL}</dt>
+            <dd>{narrative.role}</dd>
+          </div>
+          <div>
+            <dt>{CASE_STUDY_LABELS.STACK_LABEL}</dt>
+            <dd>{narrative.stack}</dd>
+          </div>
+        </dl>
+        <div className="pf-case-diagram-pane">
+          <ProjectDiagram slug={project.slug} />
+        </div>
       </div>
 
-      <section className="pf-case-hero">
-        <span className="pf-category-pill">
-          {project.category} · {CASE_STUDY_LABELS.BADGE_SUFFIX}
-        </span>
-        <p className="pf-eyebrow" style={{ marginTop: "1rem" }}>
-          {CASE_STUDY_LABELS.INDEX_PREFIX} {project.indexLabel} {CASE_STUDY_LABELS.INDEX_SUFFIX}
-        </p>
-        <h1>{project.name}</h1>
-        <p className="pf-case-detail">{project.detail}</p>
-
-        <div className="pf-case-meta-grid">
-          <div>
-            <span className="pf-case-meta-label">{CASE_STUDY_LABELS.ROLE_LABEL}</span>
-            <strong className="pf-case-meta-value">{narrative.role}</strong>
-          </div>
-          <div>
-            <span className="pf-case-meta-label">{CASE_STUDY_LABELS.STACK_LABEL}</span>
-            <strong className="pf-case-meta-value">{narrative.stack}</strong>
-          </div>
-        </div>
-
-        <div className="pf-case-actions">
-          {project.liveUrl ? (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="pf-btn pf-btn-primary"
-            >
-              {CASE_STUDY_LABELS.LIVE_CTA}
-              <ArrowUpRight size={15} />
-            </a>
-          ) : null}
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="pf-btn pf-btn-outline"
-          >
-            {CASE_STUDY_LABELS.REPO_CTA}
-            <ArrowUpRight size={15} />
-          </a>
-        </div>
-      </section>
-
       <div className="pf-case-grid">
-        <nav className="pf-case-toc" aria-label="On this page">
-          <span className="pf-case-toc-label">On this page</span>
-          <a href="#problem">{CASE_STUDY_LABELS.SECTION_PROBLEM_LABEL}</a>
-          <a href="#constraints">{CASE_STUDY_LABELS.SECTION_CONSTRAINTS_LABEL}</a>
-          <a href="#architecture">{CASE_STUDY_LABELS.SECTION_ARCH_LABEL}</a>
-          <a href="#decisions">{CASE_STUDY_LABELS.SECTION_DECISIONS_LABEL}</a>
-          <a href="#outcomes">{CASE_STUDY_LABELS.SECTION_OUTCOMES_LABEL}</a>
-        </nav>
+        <CaseStudyToc label={CASE_STUDY_LABELS.TOC_LABEL} sections={TOC_SECTIONS} />
 
         <div>
           <section id="problem" className="pf-case-section">
             <div className="pf-case-label">
-              <span>01</span>
-              <span>{CASE_STUDY_LABELS.SECTION_PROBLEM_LABEL}</span>
+              <span>01 · {CASE_STUDY_LABELS.SECTION_PROBLEM_LABEL}</span>
             </div>
             <div className="pf-case-body">
               <h2>{CASE_STUDY_LABELS.SECTION_PROBLEM_TITLE}</h2>
@@ -134,74 +148,55 @@ export default async function ProjectCaseStudyPage({
 
           <section id="constraints" className="pf-case-section">
             <div className="pf-case-label">
-              <span>02</span>
-              <span>{CASE_STUDY_LABELS.SECTION_CONSTRAINTS_LABEL}</span>
+              <span>02 · {CASE_STUDY_LABELS.SECTION_CONSTRAINTS_LABEL}</span>
             </div>
             <div className="pf-case-body">
               <h2>{CASE_STUDY_LABELS.SECTION_CONSTRAINTS_TITLE}</h2>
               <ul className="pf-case-list">
                 {narrative.constraints.map((item) => (
                   <li key={item}>
-                    <span className="pf-case-bullet" />
-                    <span>{item}</span>
+                    <span className="pf-case-dash" aria-hidden="true" />
+                    {item}
                   </li>
                 ))}
               </ul>
             </div>
           </section>
 
-          <section id="architecture" className="pf-case-section">
-            <div className="pf-case-label">
-              <span>03</span>
-              <span>{CASE_STUDY_LABELS.SECTION_ARCH_LABEL}</span>
-            </div>
-            <div className="pf-case-body">
-              <h2>{narrative.architectureTitle}</h2>
-              <div className="pf-case-flow">
-                {narrative.architectureSteps.map((step) => (
-                  <div key={step.name} className="pf-case-flow-step">
-                    <span className="pf-case-flow-tier">{step.tier}</span>
-                    <strong>{step.name}</strong>
-                    <span>{step.note}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+          <CaseStudyArchFlow
+            title={narrative.architectureTitle}
+            steps={narrative.architectureSteps}
+            edgeLabels={narrative.architectureEdgeLabels}
+          />
 
           <section id="decisions" className="pf-case-section">
             <div className="pf-case-label">
-              <span>04</span>
-              <span>{CASE_STUDY_LABELS.SECTION_DECISIONS_LABEL}</span>
+              <span>04 · {CASE_STUDY_LABELS.SECTION_DECISIONS_LABEL}</span>
             </div>
             <div className="pf-case-body">
               <h2>{CASE_STUDY_LABELS.SECTION_DECISIONS_TITLE}</h2>
-              <div className="pf-decision-grid">
+              <ol className="pf-decision-grid">
                 {narrative.decisions.map((decision, idx) => (
-                  <div key={decision} className="pf-decision-card">
+                  <li key={decision} className="pf-decision-card">
                     <span className="pf-decision-index">0{idx + 1}</span>
-                    <p>{decision}</p>
-                  </div>
+                    {decision}
+                  </li>
                 ))}
-              </div>
+              </ol>
             </div>
           </section>
 
           <section id="outcomes" className="pf-case-section">
             <div className="pf-case-label">
-              <span>05</span>
-              <span>{CASE_STUDY_LABELS.SECTION_OUTCOMES_LABEL}</span>
+              <span>05 · {CASE_STUDY_LABELS.SECTION_OUTCOMES_LABEL}</span>
             </div>
             <div className="pf-case-body">
               <h2>{CASE_STUDY_LABELS.SECTION_OUTCOMES_TITLE}</h2>
-              <ul className="pf-case-list">
+              <ul className="pf-case-list pf-case-list-outcomes">
                 {narrative.outcomes.map((outcome) => (
                   <li key={outcome}>
-                    <Check
-                      size={16}
-                      style={{ color: "var(--pf-accent)", flexShrink: 0, marginTop: 3 }}
-                    />
-                    <span>{outcome}</span>
+                    <Check size={16} className="pf-case-check" aria-hidden="true" />
+                    {outcome}
                   </li>
                 ))}
               </ul>
@@ -213,12 +208,12 @@ export default async function ProjectCaseStudyPage({
       {nextProject ? (
         <Link href={buildProjectRoute(nextProject.slug)} className="pf-next-card">
           <div>
-            <span className="pf-eyebrow">
+            <span className="pf-next-eyebrow">
               {CASE_STUDY_LABELS.NEXT_LABEL} · {nextProject.indexLabel}
             </span>
-            <strong>{nextProject.name}</strong>
+            <span className="pf-next-title">{nextProject.name}</span>
           </div>
-          <ArrowRight size={20} />
+          <ArrowRight size={28} className="pf-next-arrow" />
         </Link>
       ) : null}
 

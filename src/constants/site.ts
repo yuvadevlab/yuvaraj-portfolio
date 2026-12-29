@@ -22,28 +22,46 @@ export enum HttpHeaderName {
   REAL_IP = "x-real-ip",
 }
 
+import {
+  CAREER_DATES,
+  DEPLOY_DEFAULTS,
+  PROFILE_IDENTITY,
+  PROFILE_LINKS,
+} from "@/constants/profile";
+
+/** Compute completed years of experience (Math.floor) from CAREER_DATES. */
+export function getExperienceYears(referenceDate: Date = new Date()): number {
+  const elapsedMonths =
+    (referenceDate.getFullYear() - CAREER_DATES.START_YEAR) * 12 +
+    (referenceDate.getMonth() - CAREER_DATES.START_MONTH_INDEX);
+  return Math.max(1, Math.floor(elapsedMonths / 12));
+}
+
+/** Formatted years of experience label (e.g. "5+"). */
+export const EXPERIENCE_YEARS_LABEL = `${getExperienceYears()}+`;
+
 /** Canonical site configuration constants. */
 export const SITE_CONFIG = {
-  NAME: "Yuvaraj Pattabi",
-  MONOGRAM: "YP",
-  ROLE_PRIMARY: "Senior Software & AI Engineer",
+  NAME: PROFILE_IDENTITY.NAME,
+  MONOGRAM: PROFILE_IDENTITY.MONOGRAM,
+  ROLE_PRIMARY: PROFILE_IDENTITY.ROLE_PRIMARY,
   ROLE_TITLES: [
-    "Senior Software & AI Engineer",
+    PROFILE_IDENTITY.ROLE_PRIMARY,
     "Senior Full-Stack & AI Engineer",
     "Senior AI Systems Engineer",
   ],
-  EXPERIENCE_YEARS: "6+",
-  ECOSYSTEM_NAME: "Yuva DevLab",
-  EMAIL: "yuva.devlab@gmail.com",
-  EMAIL_MAILTO: "mailto:yuva.devlab@gmail.com",
-  GITHUB_URL: "https://github.com/yuvadevlab",
-  GITHUB_PROFILE_URL: "https://github.com/yuva-devlab",
-  LINKEDIN_URL: "https://www.linkedin.com/in/yuvaraj-pattabi/",
-  DEFAULT_SITE_URL: "https://yuvaraj-portfolio-staging.vercel.app",
-  DEFAULT_FROM_EMAIL: "Yuvaraj Portfolio <onboarding@resend.dev>",
-  RESEND_API_URL: "https://api.resend.com/emails",
-  REPOS_COUNT: "5+",
-  SERVICES_COUNT: "10",
+  EXPERIENCE_YEARS: EXPERIENCE_YEARS_LABEL,
+  ECOSYSTEM_NAME: PROFILE_IDENTITY.ECOSYSTEM_NAME,
+  EMAIL: PROFILE_LINKS.EMAIL,
+  EMAIL_MAILTO: PROFILE_LINKS.EMAIL_MAILTO,
+  GITHUB_URL: PROFILE_LINKS.GITHUB_ORG_URL,
+  GITHUB_PROFILE_URL: PROFILE_LINKS.GITHUB_PROFILE_URL,
+  LINKEDIN_URL: PROFILE_LINKS.LINKEDIN_URL,
+  DEFAULT_SITE_URL: DEPLOY_DEFAULTS.SITE_URL,
+  DEFAULT_FROM_EMAIL: DEPLOY_DEFAULTS.CONTACT_FROM_EMAIL,
+  RESEND_API_URL: DEPLOY_DEFAULTS.RESEND_API_URL,
+  REPOS_COUNT: PROFILE_IDENTITY.REPOS_COUNT,
+  SERVICES_COUNT: PROFILE_IDENTITY.SERVICES_COUNT,
   KNOWS_ABOUT: [
     "TypeScript",
     "JavaScript",

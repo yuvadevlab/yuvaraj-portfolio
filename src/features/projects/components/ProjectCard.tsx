@@ -8,7 +8,7 @@
 import type { MouseEvent } from "react";
 import Link from "next/link";
 import { Badge } from "@yuva-devlab/ui";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { type ProjectMeta } from "@/constants/projects";
 import { buildProjectRoute } from "@/constants/routes";
 import { PROJECTS_COPY } from "@/lib/ui-copy/projects";
@@ -18,9 +18,11 @@ import { ProjectDiagram } from "@/features/projects/components/ProjectDiagram";
 export function ProjectCard({
   project,
   flagship = false,
+  className = "",
 }: {
   project: ProjectMeta;
   flagship?: boolean;
+  className?: string;
 }) {
   const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -32,7 +34,7 @@ export function ProjectCard({
 
   return (
     <article
-      className={`pf-project-card${flagship ? " pf-project-card-flagship" : ""}`}
+      className={`pf-project-card${flagship ? " pf-project-card-flagship" : ""}${className ? ` ${className}` : ""}`}
       onMouseMove={handleMouseMove}
     >
       <div className="pf-project-pane">
@@ -41,7 +43,7 @@ export function ProjectCard({
 
       <div className="pf-project-body">
         <div className="pf-project-top">
-          <Badge variant="secondary" className="pf-category-pill">
+          <Badge variant="outline" className="pf-category-pill">
             {project.category}
           </Badge>
           <span className="pf-project-index">
@@ -50,8 +52,7 @@ export function ProjectCard({
         </div>
 
         <Link href={caseStudyHref} className="pf-project-title-link">
-          <span>{project.name}</span>
-          <ArrowUpRight size={18} />
+          {project.name}
         </Link>
 
         <p className="pf-project-summary">{project.summary}</p>

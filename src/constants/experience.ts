@@ -9,8 +9,9 @@ export interface ExperienceEntry {
   readonly period: string;
   readonly role: string;
   readonly organization: string;
-  readonly summary: string;
+  readonly isCurrent?: boolean;
   readonly highlights: readonly string[];
+  readonly tags: readonly string[];
 }
 
 /** Engineering principle entry. */
@@ -20,72 +21,82 @@ export interface PrincipleEntry {
   readonly description: string;
 }
 
-/** Experience timeline entries (replace placeholder org names with final resume details). */
+/** Real career timeline entries. */
 export const EXPERIENCE_TIMELINE: readonly ExperienceEntry[] = [
   {
-    id: "yuva-devlab",
-    period: "2024 — Present",
-    role: "Creator & Senior Software / AI Engineer",
-    organization: "Yuva DevLab (Independent Ecosystem)",
-    summary:
-      "Architected and shipped a multi-app AI & distributed systems ecosystem unifying identity, inference, design systems, and automated delivery.",
-    highlights: [
-      "Built centralized RS256 JWKS SSO and app control plane (devlab-portal) powering 4 deployed apps.",
-      "Designed a unified AI Gateway (:8002) with encrypted BYOK vaults, rate limits, and provider fallbacks.",
-      "Authored published @yuva-devlab/* packages using pure CSS W3C cascade layers and zero-env isolation.",
-      "Implemented dynamic transitive GitHub Actions change detection and zero-data-loss Prisma migrations.",
+    id: "northern-lights",
+    period: "Sept 2025 — Present",
+    role: "System Analyst",
+    organization: "Northern Lights Technology Development",
+    isCurrent: true,
+    highlights: [],
+    tags: [
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "GraphQL",
+      "MongoDB",
+      "AWS",
+      "Terraform",
+      "Datadog",
+      "Design systems",
     ],
   },
   {
-    id: "senior-role",
-    period: "2022 — Present",
-    role: "Senior Software Engineer",
-    organization: "Add Company Name",
-    summary:
-      "Leading full-stack architecture, performance optimization, and resilient backend services for production web applications.",
-    highlights: [
-      "Replace with 2–3 concrete impact bullets (scale, latency, reliability, or delivery metrics).",
-      "Owned end-to-end feature design across frontend architecture, API contracts, and data modeling.",
-    ],
-  },
-  {
-    id: "software-engineer",
-    period: "2020 — 2022",
+    id: "kaay-labs",
+    period: "Aug 2022 — Sept 2025",
     role: "Software Engineer",
-    organization: "Add Company Name",
-    summary:
-      "Built modern React/TypeScript web experiences, REST APIs, and automated CI checks across cross-functional product teams.",
-    highlights: [
-      "Replace with key shipping milestones and systems improvements.",
-      "Partnered with design and product teams to raise accessibility, reliability, and code quality.",
+    organization: "Kaay Labs",
+    highlights: [],
+    tags: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "Express",
+      "Python",
+      "FastAPI",
+      "LLM integrations",
+      "MySQL",
+      "MS SQL",
+      "MongoDB",
+      "AWS",
+      "Red Hat OpenShift",
+      "Docker",
     ],
+  },
+  {
+    id: "innovasphere-infotech",
+    period: "Jul 2021 — Aug 2022",
+    role: "Associate Software Engineer",
+    organization: "Innovasphere Infotech",
+    highlights: [],
+    tags: ["React", "Node.js", "Express", "ASP.NET", "MS SQL"],
   },
 ] as const;
 
-/** Core engineering principles. */
+/** Core engineering principles matching Lovable's 2x2 editorial grid. */
 export const ENGINEERING_PRINCIPLES: readonly PrincipleEntry[] = [
   {
     indexLabel: "01",
-    title: "Clear boundaries beat clever hacks",
+    title: "Start with the boundary",
     description:
-      "Separate identity, AI routing, compute engines, and UI primitives so each layer evolves safely without cascading breakage.",
+      "Make ownership, trust, and service responsibilities clear before adding abstractions.",
   },
   {
     indexLabel: "02",
-    title: "Design craft is a technical differentiator",
+    title: "Build the whole path",
     description:
-      "In an era where generating basic APIs is trivial, resilient typography, responsiveness, and tactile interaction quality set products apart.",
+      "Treat product surfaces, APIs, data, and operations as one experience—not separate handoffs.",
   },
   {
     indexLabel: "03",
-    title: "Protect data and production defaults",
-    description:
-      "Fail-closed deployment gates, destructive SQL guards, shallow health checks, and least-privilege secrets keep small teams moving safely.",
+    title: "Make failure legible",
+    description: "Design for useful observability and safe recovery, not only the happy path.",
   },
   {
     indexLabel: "04",
-    title: "Automate the boring graph",
+    title: "Prefer durable choices",
     description:
-      "Derive CI/CD deploy targets from real dependency graphs instead of hand-maintained lists that silently drift over time.",
+      "Choose tools and patterns that make future changes understandable and reversible.",
   },
 ] as const;

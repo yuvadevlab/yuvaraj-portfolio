@@ -1,9 +1,20 @@
-name: Deploy Portfolio Web
-run-name: "Deploy Portfolio Web [Staging] — ${{ github.sha }}"
+name: ▲ Deploy Portfolio Web
+run-name: "▲ Deploy Portfolio Web [Staging] — ${{ github.sha }}"
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "next.config.ts"
+      - "tsconfig.json"
+      - "vercel.json"
+      - ".github/workflows/deploy-web.yml"
   workflow_dispatch:
 
 permissions:
