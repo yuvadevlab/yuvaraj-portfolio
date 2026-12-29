@@ -1,179 +1,179 @@
 /**
  * @file architecture.ts
- * @description Centralized UI copy for the detailed Architecture showcase page.
+ * @description Centralized UI copy and service metadata for the Architecture page.
  */
 
-import { ArchitectureFlow } from "@/constants/architecture";
+import { ProjectSlug } from "@/constants/projects";
 
-/** Flow filter button descriptor. */
-export interface FlowFilterOption {
-  readonly id: ArchitectureFlow;
-  readonly label: string;
+/** Interactive node metadata shown in the simplified architecture topology & inspector. */
+export interface TopologyServiceNode {
+  readonly id: string;
+  readonly name: string;
+  readonly subtitle: string;
+  readonly category: string;
+  readonly port: string;
+  readonly slug: ProjectSlug;
+  readonly responsibility: string;
+  readonly authFlow: string;
+  readonly dependencies: readonly string[];
+  readonly tradeOff: string;
 }
 
-/** Flow filter chips above the interactive topology SVG. */
-export const FLOW_FILTER_OPTIONS: readonly FlowFilterOption[] = [
-  { id: ArchitectureFlow.ALL, label: "All Flows" },
-  { id: ArchitectureFlow.AUTH, label: "Auth / SSO Flow" },
-  { id: ArchitectureFlow.AI, label: "AI Inference Flow" },
-  { id: ArchitectureFlow.DATA_DEPLOY, label: "Data & CI/CD Flow" },
+/** Six core ecosystem nodes arranged in the simple 4-tier architecture map. */
+export const TOPOLOGY_SERVICES: readonly TopologyServiceNode[] = [
+  {
+    id: "devlab-portal",
+    name: "devlab-portal",
+    subtitle: "Identity & access",
+    category: "IDENTITY & ACCESS",
+    port: "—",
+    slug: ProjectSlug.DEVLAB_PORTAL,
+    responsibility:
+      "Central OIDC/RS256 identity provider, multi-tenant RBAC console, app registry, and SHA-256 dlk_* API key control plane.",
+    authFlow:
+      "Signs 2048-bit RS256 JWTs with thumbprint kid rotation; downstream apps verify via /.well-known/jwks.json.",
+    dependencies: ["Neon Postgres", "Upstash Redis", "devlab-shared"],
+    tradeOff:
+      "Centralizes login, RBAC, and key rotation at the cost of one redirect hop during sign-in.",
+  },
+  {
+    id: "devlab-ai-studio",
+    name: "devlab-ai-studio",
+    subtitle: "Console · web + API",
+    category: "AI CONTROL PLANE",
+    port: "—",
+    slug: ProjectSlug.DEVLAB_AI_STUDIO,
+    responsibility:
+      "Admin console and API managing versioned AI profiles, AES-256-GCM BYOK provider vault, monthly budgets, and run telemetry ingestion.",
+    authFlow:
+      "Portal SSO on web/API; verifies RS256 JWTs and scopes database queries by tenant_id.",
+    dependencies: ["devlab-portal", "Neon Postgres", "devlab-shared"],
+    tradeOff: "Separating config CRUD from live inference keeps streaming latency predictable.",
+  },
+  {
+    id: "ai-gateway",
+    name: "ai-gateway",
+    subtitle: "Streaming · :8002",
+    category: "INFERENCE GATEWAY",
+    port: ":8002",
+    slug: ProjectSlug.DEVLAB_AI_STUDIO,
+    responsibility:
+      "Dedicated SSE streaming gateway resolving active profiles, decrypting BYOK keys, discovering MCP tools, and routing across LLM providers.",
+    authFlow:
+      "Verifies Portal RS256 JWTs, dlk_* M2M keys, or Studio app keys before invoking models and batching telemetry.",
+    dependencies: ["devlab-ai-studio", "devlab-portal", "LLM Providers"],
+    tradeOff:
+      "One internal gateway hop keeps provider keys, spend limits, and fallbacks out of consumer apps.",
+  },
+  {
+    id: "fin-ai",
+    name: "fin-ai",
+    subtitle: "Product · agentic MCP",
+    category: "PRODUCT SURFACE",
+    port: "—",
+    slug: ProjectSlug.FIN_AI,
+    responsibility:
+      "Agentic personal finance platform with double-entry integer-cent ledger, pure math core, and two-phase AI approvals.",
+    authFlow:
+      "Portal SSO login; streaming chat calls ai-gateway, which invokes /mcp to propose actions for explicit confirmation.",
+    dependencies: ["devlab-portal", "devlab-ai-studio", "Neon Postgres", "devlab-shared"],
+    tradeOff:
+      "Strict two-phase confirmation adds one user click while eliminating silent AI ledger mutations.",
+  },
+  {
+    id: "quant-ai",
+    name: "quant-ai",
+    subtitle: "Product · web + API",
+    category: "PRODUCT SURFACE",
+    port: "—",
+    slug: ProjectSlug.QUANT_AI,
+    responsibility:
+      "Indian-market research workstation with delayed public market context, prediction lifecycle ledger, SSE updates, and read-only MCP.",
+    authFlow:
+      "Portal SSO on web/API; forwards user Bearer token or DEVLAB_M2M_API_KEY to protected quant-engine compute routes.",
+    dependencies: ["devlab-portal", "devlab-ai-studio", "quant-engine", "Neon Postgres"],
+    tradeOff:
+      "Separating orchestration from Python keeps web/API deploys fast and market data freshness explicit.",
+  },
+  {
+    id: "quant-engine",
+    name: "quant-engine",
+    subtitle: "Compute · :8003",
+    category: "COMPUTE SERVICE",
+    port: ":8003",
+    slug: ProjectSlug.QUANT_AI,
+    responsibility:
+      "Python FastAPI service computing deterministic EMA, ATR, setup scans, Black-76 options Greeks, IV solving, and backtests.",
+    authFlow:
+      "Protected compute routes enforce the shared DevLab auth dependency behind quant-ai's API boundary.",
+    dependencies: ["Market Data Feeds", "FastAPI / Pydantic"],
+    tradeOff:
+      "Independent Docker image lets Python scale and deploy separately without rebuilding TypeScript apps.",
+  },
+  {
+    id: "devlab-shared",
+    name: "devlab-shared",
+    subtitle: "Platform packages",
+    category: "SHARED FOUNDATIONS",
+    port: "npm",
+    slug: ProjectSlug.DEVLAB_SHARED,
+    responsibility:
+      "20 published @yuva-devlab/* packages: tokens, pure CSS UI, auth-client/server/py, agent-ui, logger, errors, and resilience.",
+    authFlow:
+      "Zero direct process.env reads — all URLs, keys, and callbacks are passed explicitly by consumer apps.",
+    dependencies: ["Changesets", "TypeScript", "Pure CSS"],
+    tradeOff:
+      "Shared packages prevent drift across repos while requiring disciplined SemVer releases.",
+  },
 ] as const;
 
-/** Detailed architectural pillar card metadata. */
-export interface ArchitecturePillar {
+/** Design principle cards shown in the 12-column bento grid. */
+export interface DesignPrincipleItem {
+  readonly id: string;
   readonly indexLabel: string;
-  readonly tag: string;
   readonly title: string;
   readonly description: string;
-  readonly invariants: readonly string[];
+  readonly meta: string;
+  readonly spanClass: "pf-col-span-7" | "pf-col-span-5";
 }
 
-/** Core architectural pillars rendered beneath the topology. */
-export const ARCHITECTURE_PILLARS: readonly ArchitecturePillar[] = [
+/** Four ecosystem design principles matching Lovable's layout and copy. */
+export const DESIGN_PRINCIPLES: readonly DesignPrincipleItem[] = [
   {
+    id: "identity",
     indexLabel: "01",
-    tag: "IDENTITY",
-    title: "Centralized RS256 JWKS SSO",
+    title: "Centralized RS256 identity",
     description:
-      "devlab-portal holds the private signing key and publishes rotating public keys via JWKS. Consumer apps verify tokens locally with zero shared secrets.",
-    invariants: [
-      "Asymmetric RS256 signatures across independent repos",
-      "Throttled access requests with Resend + Discord alerts",
-      "Unified session cookies & clean return-URL redirects",
-    ],
+      "A portal, JWKS discovery, and shared client/server packages create one verifiable identity boundary across the ecosystem.",
+    meta: "RS256 · JWKS",
+    spanClass: "pf-col-span-7",
   },
   {
+    id: "gateway",
     indexLabel: "02",
-    tag: "AI INFRA",
-    title: "Unified AI Gateway (:8002)",
+    title: "One AI gateway pattern",
     description:
-      "Every intelligent app routes LLM inference through one gateway backed by Studio's encrypted BYOK vault, centralized rate limits, and spend telemetry.",
-    invariants: [
-      "Zero duplicated LlmProvider tables in consumer apps",
-      "Redis-backed sliding-window rate & budget checks",
-      "Provider fallbacks decoupled from product deploys",
-    ],
+      "Provider-specific LLM requests sit behind a shared gateway, with routing, BYOK handling, and observability in one place.",
+    meta: ":8002",
+    spanClass: "pf-col-span-5",
   },
   {
+    id: "design-system",
     indexLabel: "03",
-    tag: "UI SYSTEM",
-    title: "Pure CSS W3C Cascade Layers",
+    title: "Shared design foundations",
     description:
-      "Published @yuva-devlab/tokens and @yuva-devlab/ui enforce deterministic @layer dl-* ordering, semantic component classes, and zero runtime env coupling.",
-    invariants: [
-      "Canonical breakpoints: <640 / 640–767 / 768–1023 / 1024+",
-      "Modular stylesheets under 250 lines per file",
-      "Light & dark tonal elevation driven by CSS variables",
-    ],
+      "Pure CSS cascade layers and shared tokens let products keep their own surfaces without drifting from the system.",
+    meta: "@layer tokens, base, components",
+    spanClass: "pf-col-span-5",
   },
   {
+    id: "delivery",
     indexLabel: "04",
-    tag: "DELIVERY",
-    title: "Dynamic CI/CD & Safe Migrations",
+    title: "Safe delivery by default",
     description:
-      "Reusable GitHub Actions dynamically inspect the workspace dependency graph so only affected services deploy, guarded by destructive-SQL Prisma gates.",
-    invariants: [
-      "Zero hardcoded packages/* lists in deploy workflows",
-      "Unpooled DIRECT_URL for Prisma advisory lock safety",
-      "Shallow /health default to protect Neon free-tier quota",
-    ],
-  },
-] as const;
-
-/** Detailed lifecycle sequence flows. */
-export interface LifecycleSequence {
-  readonly id: string;
-  readonly eyebrow: string;
-  readonly title: string;
-  readonly steps: readonly {
-    readonly step: string;
-    readonly actor: string;
-    readonly action: string;
-  }[];
-}
-
-/** Three core request/delivery lifecycles shown below the topology. */
-export const LIFECYCLE_SEQUENCES: readonly LifecycleSequence[] = [
-  {
-    id: "sso-flow",
-    eyebrow: "SEQUENCE 01",
-    title: "Cross-App RS256 JWKS Authentication",
-    steps: [
-      {
-        step: "1",
-        actor: "Browser",
-        action: "Requests protected route on FinAI or QuantAI web app.",
-      },
-      {
-        step: "2",
-        actor: "devlab-portal",
-        action: "Authenticates user and issues RS256-signed JWT cookie.",
-      },
-      {
-        step: "3",
-        actor: "Downstream API",
-        action: "Verifies JWT signature locally against cached JWKS public keys.",
-      },
-      {
-        step: "4",
-        actor: "Access Control",
-        action: "Enforces role & app allow-list without calling Portal on every request.",
-      },
-    ],
-  },
-  {
-    id: "ai-flow",
-    eyebrow: "SEQUENCE 02",
-    title: "AI Gateway Inference & BYOK Resolution",
-    steps: [
-      {
-        step: "1",
-        actor: "Domain API",
-        action: "Calls AI Gateway (:8002) with scoped app API key & prompt payload.",
-      },
-      {
-        step: "2",
-        actor: "Redis Limiter",
-        action: "Checks per-app sliding-window quota and rate limits.",
-      },
-      {
-        step: "3",
-        actor: "Studio Vault",
-        action: "Resolves routing rule and decrypts provider BYOK key in memory.",
-      },
-      {
-        step: "4",
-        actor: "Telemetry",
-        action: "Streams response back and records usage metrics centrally.",
-      },
-    ],
-  },
-  {
-    id: "cicd-flow",
-    eyebrow: "SEQUENCE 03",
-    title: "Dynamic Monorepo Deploy & Safe DB Migrate",
-    steps: [
-      {
-        step: "1",
-        actor: "GitHub Actions",
-        action: "Builds transitive workspace dependency graph from package.json files.",
-      },
-      {
-        step: "2",
-        actor: "Change Gate",
-        action: "Skips unaffected web/API deploys automatically on unrelated commits.",
-      },
-      {
-        step: "3",
-        actor: "SQL Safety Gate",
-        action: "Blocks DROP, TRUNCATE, or broad DELETE migrations automatically.",
-      },
-      {
-        step: "4",
-        actor: "Cloud Run / Vercel",
-        action: "Fetches Infisical secrets, runs migrate deploy, then rolls out container.",
-      },
-    ],
+      "Dynamic monorepo CI/CD and migration discipline support steady releases while protecting existing data.",
+    meta: "monorepo · zero data loss",
+    spanClass: "pf-col-span-7",
   },
 ] as const;
 
@@ -181,30 +181,32 @@ export const LIFECYCLE_SEQUENCES: readonly LifecycleSequence[] = [
 export const ARCHITECTURE_COPY = {
   SEO_TITLE: "Architecture — Yuvaraj Pattabi",
   SEO_DESCRIPTION:
-    "Detailed interactive topology of the Yuva DevLab ecosystem: Portal SSO, AI Gateway (:8002), Python Quant Engine (:8003), Neon Postgres, Redis, Infisical, and CI/CD.",
-  BREADCRUMB_HOME: "Home",
-  BREADCRUMB_CURRENT: "Architecture",
-  EYEBROW: "SYSTEMS TOPOLOGY & INVARIANTS",
-  HEADING: "How the ecosystem fits together.",
+    "Interactive architecture map of the Yuva DevLab ecosystem: devlab-portal, devlab-ai-studio, fin-ai, quant-ai, quant-engine, and devlab-shared.",
+  BREADCRUMB_CURRENT: "architecture",
+  EYEBROW: "SYSTEMS VIEW · YUVA DEVLAB",
+  HEADING_LINE_ONE: "One ecosystem.",
+  HEADING_LINE_TWO: "Clear boundaries.",
   SUBTITLE:
-    "Every web app, API, compute service, vault, and shared package arranged by trust boundary. Filter active flows or click any node to inspect runtime trade-offs.",
-  SVG_ARIA: "Interactive Yuva DevLab ecosystem architecture topology",
-  FILTER_ARIA: "Filter architecture data flows",
-  SWIMLANE_CLIENT: "CLIENT & EDGE (VERCEL)",
-  SWIMLANE_CONTROL: "CONTROL PLANE & GATEWAY",
-  SWIMLANE_SERVICES: "DOMAIN APIS & COMPUTE",
-  SWIMLANE_INFRA: "DATA, SECRETS & ALERTS",
-  SWIMLANE_SHARED: "SHARED PACKAGES",
-  INSPECTOR_EYEBROW: "NODE INSPECTOR",
-  INSPECTOR_RUNTIME: "Runtime",
-  INSPECTOR_TRUST: "Trust Boundary",
-  INSPECTOR_CALLERS: "Upstream Callers",
-  INSPECTOR_DEPS: "Dependencies",
-  INSPECTOR_TRADEOFF: "Key Trade-off",
-  PILLARS_EYEBROW: "DESIGN PILLARS",
-  PILLARS_HEADING: "Four invariants across every repository.",
-  LIFECYCLE_EYEBROW: "REQUEST & DELIVERY LIFECYCLES",
-  LIFECYCLE_HEADING: "End-to-end execution paths.",
-  CTA_HEADING: "Want to walk through these trade-offs live?",
-  CTA_BUTTON: "Start a conversation",
+    "Products can move independently when identity, model access, and shared foundations have deliberate ownership.",
+  TOPO_EYEBROW: "ECOSYSTEM TOPOLOGY",
+  TOPO_HEADING: "Shared control. Independent products.",
+  TOPO_SUBTITLE:
+    "Select any service to see its responsibility, auth flow, dependencies and trade-off.",
+  TOPO_REUSED_LABEL: "REUSED ACROSS PRODUCTS",
+  TOPO_CAPTION: "Conceptual system map · not a live service-health monitor",
+  TOPO_EDGE_IDENTITY: "identity",
+  TOPO_EDGE_GATEWAY: "gateway",
+  TOPO_EDGE_COMPUTE: "compute",
+  INSPECTOR_PORT_LABEL: "PORT",
+  INSPECTOR_RESP_LABEL: "RESPONSIBILITY",
+  INSPECTOR_AUTH_LABEL: "AUTH FLOW",
+  INSPECTOR_DEPS_LABEL: "KEY DEPENDENCIES",
+  INSPECTOR_TRADEOFF_LABEL: "TRADE-OFF",
+  INSPECTOR_LINK_LABEL: "Read case study",
+  PRINCIPLES_EYEBROW: "DESIGN PRINCIPLES",
+  PRINCIPLES_HEADING: "Architecture is a set of promises.",
+  PRINCIPLES_SUBTITLE:
+    "These are the constraints the platform is designed to keep true as it grows.",
+  CTA_HEADING: "Explore the work behind the map.",
+  CTA_BUTTON: "Browse project studies",
 } as const;

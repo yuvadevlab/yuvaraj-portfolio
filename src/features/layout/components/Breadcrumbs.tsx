@@ -12,7 +12,7 @@ export interface BreadcrumbItem {
   readonly href?: string;
 }
 
-const HOME_LABEL = "home";
+const HOME_LABEL = "/home";
 
 /** Renders unified breadcrumb navigation and structured data at a fixed top offset across pages. */
 export function Breadcrumbs({ items }: { items: readonly BreadcrumbItem[] }) {

@@ -1,25 +1,34 @@
 /**
  * @file page.tsx
- * @description Detailed interactive Architecture page with topology SVG, pillars, and lifecycles.
+ * @description Lovable-matched Architecture page with simple 4-tier topology, sticky inspector, and principles.
  */
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Boxes, BrainCircuit, LockKeyhole, Workflow } from "lucide-react";
 import { PortfolioRoute } from "@/constants/routes";
 import { TopologyInspector } from "@/features/architecture/components/TopologyInspector";
 import { Breadcrumbs } from "@/features/layout/components/Breadcrumbs";
-import {
-  ARCHITECTURE_COPY,
-  ARCHITECTURE_PILLARS,
-  LIFECYCLE_SEQUENCES,
-} from "@/lib/ui-copy/architecture";
+import { ARCHITECTURE_COPY, DESIGN_PRINCIPLES } from "@/lib/ui-copy/architecture";
 
 export const metadata: Metadata = {
   title: ARCHITECTURE_COPY.SEO_TITLE,
   description: ARCHITECTURE_COPY.SEO_DESCRIPTION,
   alternates: { canonical: PortfolioRoute.ARCHITECTURE },
 };
+
+function PrincipleIcon({ id }: { id: string }) {
+  switch (id) {
+    case "identity":
+      return <LockKeyhole size={24} />;
+    case "gateway":
+      return <BrainCircuit size={24} />;
+    case "design-system":
+      return <Boxes size={24} />;
+    default:
+      return <Workflow size={24} />;
+  }
+}
 
 export default function ArchitecturePage() {
   return (
@@ -28,80 +37,58 @@ export default function ArchitecturePage() {
         items={[{ label: ARCHITECTURE_COPY.BREADCRUMB_CURRENT, href: PortfolioRoute.ARCHITECTURE }]}
       />
 
-      <section className="pf-arch-intro">
-        <span className="pf-eyebrow">{ARCHITECTURE_COPY.EYEBROW}</span>
-        <h1>{ARCHITECTURE_COPY.HEADING}</h1>
-        <p>{ARCHITECTURE_COPY.SUBTITLE}</p>
-      </section>
+      <header className="pf-projects-hero">
+        <div className="pf-projects-hero-grid">
+          <div className="pf-projects-hero-main">
+            <span className="pf-eyebrow pf-eyebrow-dash">{ARCHITECTURE_COPY.EYEBROW}</span>
+            <h1 className="pf-projects-title">
+              {ARCHITECTURE_COPY.HEADING_LINE_ONE}
+              <span className="pf-projects-title-muted">{ARCHITECTURE_COPY.HEADING_LINE_TWO}</span>
+            </h1>
+          </div>
+          <p className="pf-projects-subtitle">{ARCHITECTURE_COPY.SUBTITLE}</p>
+        </div>
+      </header>
 
-      <div style={{ marginTop: "2rem" }}>
+      <section className="pf-arch-block">
+        <div className="pf-arch-section-head">
+          <span className="pf-eyebrow pf-eyebrow-dash">{ARCHITECTURE_COPY.TOPO_EYEBROW}</span>
+          <h2>{ARCHITECTURE_COPY.TOPO_HEADING}</h2>
+          <p>{ARCHITECTURE_COPY.TOPO_SUBTITLE}</p>
+        </div>
         <TopologyInspector />
-      </div>
+      </section>
 
-      <section className="pf-section">
-        <div className="pf-section-head">
-          <div>
-            <span className="pf-eyebrow">{ARCHITECTURE_COPY.PILLARS_EYEBROW}</span>
-            <h2 className="pf-section-title">{ARCHITECTURE_COPY.PILLARS_HEADING}</h2>
-          </div>
+      <section className="pf-arch-block pf-arch-principles">
+        <div className="pf-arch-section-head">
+          <span className="pf-eyebrow pf-eyebrow-dash">{ARCHITECTURE_COPY.PRINCIPLES_EYEBROW}</span>
+          <h2>{ARCHITECTURE_COPY.PRINCIPLES_HEADING}</h2>
+          <p>{ARCHITECTURE_COPY.PRINCIPLES_SUBTITLE}</p>
         </div>
-        <div className="pf-pillars-grid">
-          {ARCHITECTURE_PILLARS.map((pillar) => (
-            <article key={pillar.indexLabel} className="pf-pillar-card">
-              <div className="pf-pillar-top">
-                <span>{pillar.indexLabel}</span>
-                <span>{pillar.tag}</span>
+
+        <div className="pf-bento-grid-12">
+          {DESIGN_PRINCIPLES.map((item) => (
+            <article key={item.id} className={`pf-principle-card ${item.spanClass}`}>
+              <div className="pf-principle-top">
+                <span className="pf-principle-icon" aria-hidden="true">
+                  <PrincipleIcon id={item.id} />
+                </span>
+                <span className="pf-principle-index">{item.indexLabel}</span>
               </div>
-              <h3>{pillar.title}</h3>
-              <p>{pillar.description}</p>
-              <ul className="pf-pillar-list">
-                {pillar.invariants.map((item) => (
-                  <li key={item}>• {item}</li>
-                ))}
-              </ul>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <span className="pf-principle-meta">{item.meta}</span>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="pf-section">
-        <div className="pf-section-head">
-          <div>
-            <span className="pf-eyebrow">{ARCHITECTURE_COPY.LIFECYCLE_EYEBROW}</span>
-            <h2 className="pf-section-title">{ARCHITECTURE_COPY.LIFECYCLE_HEADING}</h2>
-          </div>
-        </div>
-        <div className="pf-seq-grid">
-          {LIFECYCLE_SEQUENCES.map((seq) => (
-            <article key={seq.id} className="pf-seq-card">
-              <span className="pf-eyebrow">{seq.eyebrow}</span>
-              <h3>{seq.title}</h3>
-              <div className="pf-seq-steps">
-                {seq.steps.map((step) => (
-                  <div key={step.step} className="pf-seq-step">
-                    <span className="pf-seq-num">{step.step}</span>
-                    <div>
-                      <div className="pf-seq-actor">{step.actor}</div>
-                      <div className="pf-seq-action">{step.action}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="pf-cta-banner">
-        <div>
-          <h2>{ARCHITECTURE_COPY.CTA_HEADING}</h2>
-        </div>
-        <div className="pf-cta-actions">
-          <Link href={PortfolioRoute.CONTACT} className="pf-btn pf-btn-primary">
-            {ARCHITECTURE_COPY.CTA_BUTTON}
-            <ArrowRight size={15} />
-          </Link>
-        </div>
+      <section className="pf-projects-endnote">
+        <h2>{ARCHITECTURE_COPY.CTA_HEADING}</h2>
+        <Link href={PortfolioRoute.PROJECTS} className="pf-btn pf-btn-primary">
+          {ARCHITECTURE_COPY.CTA_BUTTON}
+          <ArrowRight size={15} />
+        </Link>
       </section>
     </div>
   );

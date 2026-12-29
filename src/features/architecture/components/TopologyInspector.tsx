@@ -1,185 +1,229 @@
 /**
  * @file TopologyInspector.tsx
- * @description Interactive layered SVG ecosystem topology with flow overlays and node inspector.
+ * @description Simple interactive 4-tier ecosystem map with animated dashed connectors and sticky inspector.
  */
 
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
-  ARCHITECTURE_EDGES,
-  ARCHITECTURE_NODES,
-  ArchitectureFlow,
-  ArchitectureNodeId,
-  findArchitectureNode,
-} from "@/constants/architecture";
-import { ARCHITECTURE_COPY, FLOW_FILTER_OPTIONS } from "@/lib/ui-copy/architecture";
+  ArrowRight,
+  Boxes,
+  BrainCircuit,
+  ChartLine,
+  Cpu,
+  LockKeyhole,
+  Network,
+  Wallet,
+} from "lucide-react";
+import { buildProjectRoute } from "@/constants/routes";
+import {
+  ARCHITECTURE_COPY,
+  TOPOLOGY_SERVICES,
+  type TopologyServiceNode,
+} from "@/lib/ui-copy/architecture";
 
-const NODE_WIDTH = 190;
-const NODE_HEIGHT = 66;
+function ServiceIcon({ id }: { id: string }) {
+  switch (id) {
+    case "devlab-portal":
+      return <LockKeyhole size={18} />;
+    case "devlab-ai-studio":
+      return <BrainCircuit size={18} />;
+    case "ai-gateway":
+      return <Network size={18} />;
+    case "fin-ai":
+      return <Wallet size={18} />;
+    case "quant-ai":
+      return <ChartLine size={18} />;
+    case "quant-engine":
+      return <Cpu size={18} />;
+    default:
+      return <Boxes size={18} />;
+  }
+}
 
-/** Interactive layered architecture SVG diagram with flow filter and side inspector. */
+function NodeButton({
+  node,
+  active,
+  onSelect,
+}: {
+  node: TopologyServiceNode;
+  active: boolean;
+  onSelect: (id: string) => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      aria-controls="service-inspector"
+      className={`pf-topo-node${active ? " pf-topo-node-active" : ""}`}
+      onClick={() => onSelect(node.id)}
+    >
+      <span className={`pf-topo-icon${active ? " pf-topo-icon-active" : ""}`} aria-hidden="true">
+        <ServiceIcon id={node.id} />
+      </span>
+      <span className="pf-topo-node-text">
+        <span className="pf-topo-node-name">{node.name}</span>
+        <span className="pf-topo-node-sub">{node.subtitle}</span>
+      </span>
+    </button>
+  );
+}
+
+/** Interactive 4-tier architecture map paired with a sticky service inspector card. */
 export function TopologyInspector() {
-  const [activeFlow, setActiveFlow] = useState<ArchitectureFlow>(ArchitectureFlow.ALL);
-  const [selectedId, setSelectedId] = useState<ArchitectureNodeId>(ArchitectureNodeId.PORTAL_API);
+  const [selectedId, setSelectedId] = useState<string>("devlab-portal");
 
-  const selectedNode = findArchitectureNode(selectedId);
+  const getNode = (id: string) =>
+    TOPOLOGY_SERVICES.find((node) => node.id === id) ??
+    (TOPOLOGY_SERVICES[0] as TopologyServiceNode);
 
-  const isNodeActive = (id: ArchitectureNodeId): boolean => {
-    if (activeFlow === ArchitectureFlow.ALL) return true;
-    const node = findArchitectureNode(id);
-    return node.flows.includes(activeFlow);
-  };
-
-  const getNodeCenter = (id: ArchitectureNodeId): { cx: number; cy: number } => {
-    const node = findArchitectureNode(id);
-    const width = id === ArchitectureNodeId.SHARED_PKGS ? 560 : NODE_WIDTH;
-    return { cx: node.x + width / 2, cy: node.y + NODE_HEIGHT / 2 };
-  };
+  const selected = getNode(selectedId);
 
   return (
-    <div>
-      <div className="pf-filter-bar">
-        <div className="pf-filter-tabs" role="group" aria-label={ARCHITECTURE_COPY.FILTER_ARIA}>
-          {FLOW_FILTER_OPTIONS.map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              className={`pf-filter-tab${activeFlow === option.id ? " pf-filter-tab-active" : ""}`}
-              aria-pressed={activeFlow === option.id}
-              onClick={() => setActiveFlow(option.id)}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
-      </div>
+    <div className="pf-arch-layout">
+      <div className="pf-topo-card">
+        <div className="pf-topo-stage">
+          <div className="pf-topo-tier-center">
+            <NodeButton
+              node={getNode("devlab-portal")}
+              active={selectedId === "devlab-portal"}
+              onSelect={setSelectedId}
+            />
+          </div>
 
-      <div className="pf-arch-layout">
-        <div className="pf-topology-frame">
-          <svg
-            viewBox="0 0 960 576"
-            className="pf-topology-svg"
-            role="img"
-            aria-label={ARCHITECTURE_COPY.SVG_ARIA}
-          >
-            <rect x="20" y="16" width="920" height="110" rx="12" className="pf-swimlane-bg" />
-            <text x="34" y="34" className="pf-swimlane-label">
-              {ARCHITECTURE_COPY.SWIMLANE_CLIENT}
-            </text>
+          <div className="pf-topo-vlink" aria-hidden="true">
+            <svg viewBox="0 0 8 56" className="pf-topo-vsvg">
+              <path d="M4 0V56" className="pf-topo-flow-path" />
+            </svg>
+            <span className="pf-topo-pill">{ARCHITECTURE_COPY.TOPO_EDGE_IDENTITY}</span>
+          </div>
 
-            <rect x="20" y="138" width="920" height="106" rx="12" className="pf-swimlane-bg" />
-            <text x="34" y="154" className="pf-swimlane-label">
-              {ARCHITECTURE_COPY.SWIMLANE_CONTROL}
-            </text>
+          <div className="pf-topo-tier-center">
+            <NodeButton
+              node={getNode("devlab-ai-studio")}
+              active={selectedId === "devlab-ai-studio"}
+              onSelect={setSelectedId}
+            />
+          </div>
 
-            <rect x="20" y="256" width="920" height="106" rx="12" className="pf-swimlane-bg" />
-            <text x="34" y="272" className="pf-swimlane-label">
-              {ARCHITECTURE_COPY.SWIMLANE_SERVICES}
-            </text>
+          <div className="pf-topo-vlink" aria-hidden="true">
+            <svg viewBox="0 0 8 56" className="pf-topo-vsvg">
+              <path d="M4 0V56" className="pf-topo-flow-path" />
+            </svg>
+            <span className="pf-topo-pill">{ARCHITECTURE_COPY.TOPO_EDGE_GATEWAY}</span>
+          </div>
 
-            <rect x="20" y="374" width="920" height="100" rx="12" className="pf-swimlane-bg" />
-            <text x="34" y="390" className="pf-swimlane-label">
-              {ARCHITECTURE_COPY.SWIMLANE_INFRA}
-            </text>
+          <div className="pf-topo-tier-center">
+            <NodeButton
+              node={getNode("ai-gateway")}
+              active={selectedId === "ai-gateway"}
+              onSelect={setSelectedId}
+            />
+          </div>
 
-            <rect x="20" y="484" width="920" height="82" rx="12" className="pf-swimlane-bg" />
-            <text x="34" y="500" className="pf-swimlane-label">
-              {ARCHITECTURE_COPY.SWIMLANE_SHARED}
-            </text>
+          <div className="pf-topo-fork" aria-hidden="true">
+            <svg viewBox="0 0 100 56" preserveAspectRatio="none" className="pf-topo-fork-svg">
+              <path
+                d="M50 0V28H25V56"
+                vectorEffect="non-scaling-stroke"
+                className="pf-topo-flow-path"
+              />
+              <path
+                d="M50 0V28H75V56"
+                vectorEffect="non-scaling-stroke"
+                className="pf-topo-flow-path"
+              />
+            </svg>
+          </div>
 
-            {ARCHITECTURE_EDGES.map((edge) => {
-              const start = getNodeCenter(edge.from);
-              const end = getNodeCenter(edge.to);
-              const midY = (start.cy + end.cy) / 2;
-              const isMatch = activeFlow === ArchitectureFlow.ALL || edge.flow === activeFlow;
-              const edgeClass = isMatch
-                ? "pf-edge-line pf-edge-active"
-                : "pf-edge-line pf-edge-dim";
+          <div className="pf-topo-products-grid">
+            <NodeButton
+              node={getNode("fin-ai")}
+              active={selectedId === "fin-ai"}
+              onSelect={setSelectedId}
+            />
 
-              return (
-                <path
-                  key={edge.id}
-                  d={`M ${start.cx} ${start.cy} C ${start.cx} ${midY}, ${end.cx} ${midY}, ${end.cx} ${end.cy}`}
-                  className={edgeClass}
-                />
-              );
-            })}
+            <div className="pf-topo-quant-col">
+              <NodeButton
+                node={getNode("quant-ai")}
+                active={selectedId === "quant-ai"}
+                onSelect={setSelectedId}
+              />
+              <div className="pf-topo-vlink" aria-hidden="true">
+                <svg viewBox="0 0 8 56" className="pf-topo-vsvg">
+                  <path d="M4 0V56" className="pf-topo-flow-path" />
+                </svg>
+                <span className="pf-topo-pill">{ARCHITECTURE_COPY.TOPO_EDGE_COMPUTE}</span>
+              </div>
+              <NodeButton
+                node={getNode("quant-engine")}
+                active={selectedId === "quant-engine"}
+                onSelect={setSelectedId}
+              />
+            </div>
+          </div>
 
-            {ARCHITECTURE_NODES.map((node) => {
-              const isShared = node.id === ArchitectureNodeId.SHARED_PKGS;
-              const width = isShared ? 560 : NODE_WIDTH;
-              const height = isShared ? 56 : NODE_HEIGHT;
-              const isSelected = selectedId === node.id;
-              const active = isNodeActive(node.id);
-              const groupClass = `pf-node-group${isSelected ? " pf-node-selected" : ""}${active ? "" : " pf-node-dim"}`;
-
-              return (
-                <g
-                  key={node.id}
-                  className={groupClass}
-                  transform={`translate(${node.x}, ${node.y})`}
-                  onClick={() => setSelectedId(node.id)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault();
-                      setSelectedId(node.id);
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`${node.label} ${node.port}`}
-                >
-                  <rect width={width} height={height} rx="9" className="pf-node-rect" />
-                  <text x="12" y={isShared ? 23 : 25} className="pf-node-title">
-                    {node.label}
-                  </text>
-                  <text x="12" y={isShared ? 40 : 44} className="pf-node-sub">
-                    {node.subtitle}
-                  </text>
-                  <text x={width - 12} y={24} textAnchor="end" className="pf-node-port">
-                    {node.port}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
+          <div className="pf-topo-shared-wrap">
+            <p className="pf-topo-shared-label">{ARCHITECTURE_COPY.TOPO_REUSED_LABEL}</p>
+            <div className="pf-topo-shared-node">
+              <NodeButton
+                node={getNode("devlab-shared")}
+                active={selectedId === "devlab-shared"}
+                onSelect={setSelectedId}
+              />
+            </div>
+          </div>
         </div>
 
-        <aside className="pf-inspector" aria-live="polite">
-          <span className="pf-eyebrow">{ARCHITECTURE_COPY.INSPECTOR_EYEBROW}</span>
-          <h2 className="pf-inspector-title">
-            {selectedNode.label}
-            <span className="pf-inspector-port">{selectedNode.port}</span>
-          </h2>
-          <p className="pf-inspector-desc">{selectedNode.responsibility}</p>
-
-          <div className="pf-inspector-block">
-            <div className="pf-inspector-key">{ARCHITECTURE_COPY.INSPECTOR_RUNTIME}</div>
-            <div className="pf-inspector-val">{selectedNode.runtime}</div>
-          </div>
-
-          <div className="pf-inspector-block">
-            <div className="pf-inspector-key">{ARCHITECTURE_COPY.INSPECTOR_TRUST}</div>
-            <div className="pf-inspector-val">{selectedNode.trustBoundary}</div>
-          </div>
-
-          <div className="pf-inspector-block">
-            <div className="pf-inspector-key">{ARCHITECTURE_COPY.INSPECTOR_CALLERS}</div>
-            <div className="pf-inspector-val">{selectedNode.callers.join(" · ")}</div>
-          </div>
-
-          <div className="pf-inspector-block">
-            <div className="pf-inspector-key">{ARCHITECTURE_COPY.INSPECTOR_DEPS}</div>
-            <div className="pf-inspector-val">{selectedNode.dependencies.join(" · ")}</div>
-          </div>
-
-          <div className="pf-inspector-block">
-            <div className="pf-inspector-key">{ARCHITECTURE_COPY.INSPECTOR_TRADEOFF}</div>
-            <div className="pf-inspector-val">{selectedNode.tradeOffs}</div>
-          </div>
-        </aside>
+        <p className="pf-topo-caption">{ARCHITECTURE_COPY.TOPO_CAPTION}</p>
       </div>
+
+      <aside id="service-inspector" className="pf-inspector" aria-live="polite">
+        <div className="pf-inspector-head">
+          <div>
+            <span className="pf-inspector-cat">{selected.category}</span>
+            <h3 className="pf-inspector-title">{selected.name}</h3>
+          </div>
+          <div className="pf-inspector-port-col">
+            <span className="pf-inspector-key">{ARCHITECTURE_COPY.INSPECTOR_PORT_LABEL}</span>
+            <span className="pf-inspector-port">{selected.port}</span>
+          </div>
+        </div>
+
+        <dl className="pf-inspector-dl">
+          <div>
+            <dt>{ARCHITECTURE_COPY.INSPECTOR_RESP_LABEL}</dt>
+            <dd>{selected.responsibility}</dd>
+          </div>
+          <div>
+            <dt>{ARCHITECTURE_COPY.INSPECTOR_AUTH_LABEL}</dt>
+            <dd>{selected.authFlow}</dd>
+          </div>
+          <div>
+            <dt>{ARCHITECTURE_COPY.INSPECTOR_DEPS_LABEL}</dt>
+            <dd className="pf-inspector-chips">
+              {selected.dependencies.map((dep) => (
+                <span key={dep} className="pf-inspector-chip">
+                  {dep}
+                </span>
+              ))}
+            </dd>
+          </div>
+          <div>
+            <dt>{ARCHITECTURE_COPY.INSPECTOR_TRADEOFF_LABEL}</dt>
+            <dd>{selected.tradeOff}</dd>
+          </div>
+        </dl>
+
+        <div className="pf-inspector-foot">
+          <Link href={buildProjectRoute(selected.slug)} className="pf-case-link">
+            {ARCHITECTURE_COPY.INSPECTOR_LINK_LABEL}
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+      </aside>
     </div>
   );
 }

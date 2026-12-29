@@ -193,7 +193,8 @@
   .pf-brand-text {
     display: flex;
     flex-direction: column;
-    line-height: 1.15;
+    gap: 0.25rem;
+    line-height: 1.2;
   }
 
   .pf-brand-name {
