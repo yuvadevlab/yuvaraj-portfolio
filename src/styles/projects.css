@@ -1,0 +1,406 @@
+/**
+ * @file projects.css
+ * @description Exact Lovable spotlight bento cards, full-bleed diagram panes, flow-line animation, and filter tabs.
+ */
+
+@layer dl-app {
+  @keyframes pf-dg-flow {
+    to {
+      stroke-dashoffset: -20px;
+    }
+  }
+
+  .pf-flow-line {
+    stroke-dasharray: 4 6;
+    animation: pf-dg-flow 1.2s linear infinite;
+  }
+
+  .pf-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .pf-project-card {
+    --mx: 50%;
+    --my: 0%;
+    isolation: isolate;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: calc(var(--radius) + 8px);
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition:
+      box-shadow 0.3s var(--ease-crisp),
+      transform 0.3s var(--ease-crisp);
+  }
+
+  .pf-project-card::before,
+  .pf-project-card::after {
+    content: "";
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    position: absolute;
+    inset: -1px;
+  }
+
+  .pf-project-card::before {
+    z-index: 2;
+    padding: 1px;
+    background: radial-gradient(260px circle at var(--mx) var(--my), var(--teal), transparent 70%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+    mask-clip: content-box, border-box;
+    mask-origin: content-box, border-box;
+    mask-composite: exclude;
+  }
+
+  .pf-project-card::after {
+    z-index: -1;
+    background: radial-gradient(
+      420px circle at var(--mx) var(--my),
+      var(--teal-soft),
+      transparent 65%
+    );
+  }
+
+  .pf-project-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--lift-shadow);
+  }
+
+  .pf-project-card:hover::before,
+  .pf-project-card:hover::after,
+  .pf-project-card:focus-within::before,
+  .pf-project-card:focus-within::after {
+    opacity: 1;
+  }
+
+  .pf-project-card-flagship {
+    grid-column: span 2;
+    flex-direction: row-reverse;
+  }
+
+  .pf-project-pane {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    border-bottom: 1px solid var(--hairline);
+    padding: 1.1rem 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+  }
+
+  .pf-project-card-flagship .pf-project-pane {
+    width: 52%;
+    flex-shrink: 0;
+    border-bottom: 0;
+    border-left: 1px solid var(--hairline);
+    padding: 1.4rem 1.75rem;
+  }
+
+  .pf-project-body {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.65rem 1.75rem;
+  }
+
+  .pf-project-card-flagship .pf-project-body {
+    padding: 2.25rem 2.5rem;
+  }
+
+  .pf-project-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .pf-category-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.62rem;
+    border-radius: 9999px;
+    background: var(--teal-soft);
+    color: var(--teal-ink);
+    border: 1px solid color-mix(in oklab, var(--teal) 22%, transparent);
+    font-family: var(--pf-font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+  }
+
+  .pf-project-index {
+    font-family: var(--pf-font-mono);
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+
+  .pf-project-title-link {
+    margin-top: 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: var(--foreground);
+  }
+
+  .pf-project-card-flagship .pf-project-title-link {
+    margin-top: auto;
+    font-size: 2.15rem;
+  }
+
+  .pf-project-title-link:hover {
+    color: var(--teal-ink);
+  }
+
+  .pf-project-summary {
+    margin-top: 0.65rem;
+    font-size: 0.92rem;
+    color: var(--muted-foreground);
+    line-height: 1.6;
+  }
+
+  .pf-tag-list {
+    margin-top: 1.15rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .pf-tag {
+    padding: 0.24rem 0.58rem;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-family: var(--pf-font-mono);
+    font-size: 0.69rem;
+    color: var(--muted-foreground);
+  }
+
+  .pf-project-bottom {
+    margin-top: auto;
+    padding-top: 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .pf-case-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--teal-ink);
+  }
+
+  .pf-case-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Diagram internal primitives */
+  .pf-dg-svg {
+    width: 100%;
+    max-height: 132px;
+    height: auto;
+  }
+
+  .pf-dg-portal {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .pf-dg-jwt {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid color-mix(in oklab, var(--teal) 35%, transparent);
+    background: var(--card);
+  }
+
+  .pf-dg-jwt-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+  }
+
+  .pf-dg-jwt-bar {
+    display: grid;
+    grid-template-columns: 1.2fr 2fr 1.1fr;
+    gap: 0.35rem;
+    height: 8px;
+  }
+
+  .pf-dg-jwt-bar span {
+    border-radius: 9999px;
+  }
+
+  .pf-dg-seg-a {
+    background: var(--teal);
+  }
+
+  .pf-dg-seg-b {
+    background: color-mix(in oklab, var(--teal) 45%, transparent);
+  }
+
+  .pf-dg-seg-c {
+    background: var(--muted);
+  }
+
+  .pf-dg-jwks-line {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .pf-dg-jwks-dash {
+    flex: 1;
+    height: 1px;
+    background: repeating-linear-gradient(to right, var(--teal) 0 4px, transparent 4px 8px);
+    opacity: 0.55;
+  }
+
+  .pf-dg-services {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pf-dg-service-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.58rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  .pf-dg-service-row-accent {
+    border-color: color-mix(in oklab, var(--teal) 45%, transparent);
+  }
+
+  .pf-dg-mono-fg {
+    font-family: var(--pf-font-mono);
+    font-size: 0.74rem;
+    color: var(--foreground);
+  }
+
+  .pf-dg-mono-muted {
+    font-family: var(--pf-font-mono);
+    font-size: 0.7rem;
+    color: var(--muted-foreground);
+  }
+
+  .pf-dg-mono-teal {
+    font-family: var(--pf-font-mono);
+    font-size: 0.72rem;
+    color: var(--teal-ink);
+  }
+
+  .pf-dg-chart-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .pf-dg-legend {
+    display: flex;
+    gap: 1rem;
+    padding-left: 0.75rem;
+  }
+
+  .pf-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .pf-filter-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  .pf-filter-tab {
+    padding: 0.42rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    transition:
+      color 0.18s ease,
+      background-color 0.2s ease;
+  }
+
+  .pf-filter-tab:hover {
+    color: var(--foreground);
+  }
+
+  .pf-filter-tab-active {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .pf-filter-count {
+    font-family: var(--pf-font-mono);
+    font-size: 0.74rem;
+    color: var(--muted-foreground);
+  }
+
+  @media (max-width: 1023px) {
+    .pf-project-card-flagship {
+      flex-direction: column;
+    }
+
+    .pf-project-card-flagship .pf-project-pane {
+      width: 100%;
+      border-left: 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .pf-project-card-flagship .pf-project-title-link {
+      margin-top: 1.4rem;
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .pf-bento-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pf-project-card-flagship {
+      grid-column: span 1;
+    }
+  }
+}

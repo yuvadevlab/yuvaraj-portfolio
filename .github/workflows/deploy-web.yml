@@ -1,0 +1,25 @@
+name: Deploy Portfolio Web
+run-name: "Deploy Portfolio Web [Staging] — ${{ github.sha }}"
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-web-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    uses: yuvadevlab/.github/.github/workflows/reusable-deploy-vercel.yml@main
+    with:
+      app-dir: "."
+      vercel-org-id: "team_fW0qyZrycvNcoUp9wonfwATQ"
+      vercel-project-id: "prj_fzcqmIvIhZuEMxmtxzCES1TNOMXO"
+      staging-alias: "yuvaraj-portfolio-staging.vercel.app"
+      node-version: "24"
+    secrets: inherit

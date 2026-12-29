@@ -1,0 +1,21 @@
+name: 🚀 Promote Portfolio Web → Prod
+run-name: "🚀 Promote Portfolio Web → Prod"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote-web-yuvaraj-portfolio
+  cancel-in-progress: false
+
+jobs:
+  promote-prod:
+    uses: yuvadevlab/.github/.github/workflows/reusable-promote-vercel.yml@main
+    with:
+      vercel-org-id: "team_fW0qyZrycvNcoUp9wonfwATQ"
+      vercel-project-id: "prj_fzcqmIvIhZuEMxmtxzCES1TNOMXO"
+      node-version: "24"
+    secrets: inherit

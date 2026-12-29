@@ -1,0 +1,648 @@
+/**
+ * @file hero.css
+ * @description Exact Lovable-matched hero typography, dot-grid, 4-tier system-map card, signals strip, and capabilities.
+ */
+
+@layer dl-app {
+  @keyframes pf-map-dash {
+    to {
+      stroke-dashoffset: -20px;
+    }
+  }
+
+  @keyframes pf-ping {
+    75%,
+    to {
+      opacity: 0;
+      transform: scale(2);
+    }
+  }
+
+  @keyframes pf-rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pf-foot-swap {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pf-node-glow {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 0 rgba(23, 107, 92, 0));
+    }
+    50% {
+      filter: drop-shadow(0 0 10px var(--pf-accent-glow));
+    }
+  }
+
+  .pf-hero-reveal {
+    animation: pf-rise-in 0.65s var(--pf-ease) both;
+  }
+
+  .pf-hero-reveal-2 {
+    animation: pf-rise-in 0.65s var(--pf-ease) 0.08s both;
+  }
+
+  .pf-hero-reveal-3 {
+    animation: pf-rise-in 0.65s var(--pf-ease) 0.16s both;
+  }
+
+  .pf-sysmap-foot-swap {
+    animation: pf-foot-swap 0.35s var(--pf-ease) both;
+  }
+
+  .pf-sysmap-pulse-dot {
+    fill: var(--pf-accent);
+  }
+
+  .pf-sysmap-node-active {
+    animation: pf-node-glow 2.4s ease-in-out infinite;
+  }
+
+  .pf-sysmap-edge-highlight {
+    stroke-width: 1.9;
+    opacity: 1;
+  }
+
+  .pf-hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(80% 70% at 50% 20%, #000 20%, #0000 100%);
+    -webkit-mask-image: radial-gradient(80% 70% at 50% 20%, #000 20%, #0000 100%);
+  }
+
+  .pf-hero-section {
+    position: relative;
+    overflow: hidden;
+    padding-block: 4.5rem 5rem;
+  }
+
+  .pf-hero-section::after {
+    content: "";
+    display: none;
+  }
+
+  .pf-hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .pf-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.36rem 0.9rem;
+    border-radius: var(--pf-radius-pill);
+    border: 1px solid var(--pf-border-strong);
+    background: var(--pf-surface);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--pf-fg-secondary);
+    box-shadow: var(--pf-shadow-sm);
+    margin-bottom: 1.75rem;
+  }
+
+  .pf-status-dot-wrap {
+    position: relative;
+    display: inline-flex;
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  .pf-status-dot-ping {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: var(--teal);
+    opacity: 0.7;
+    animation: pf-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .pf-status-dot {
+    width: 0.44rem;
+    height: 0.44rem;
+    border-radius: 50%;
+    background: var(--pf-accent);
+  }
+
+  .pf-hero-title {
+    margin: 0;
+    font-size: clamp(2.9rem, 7.2vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .pf-hero-accent {
+    color: var(--teal-ink);
+  }
+
+  .pf-hero-subtitle {
+    margin-top: 1.75rem;
+    max-width: 36rem;
+    font-size: 1.125rem;
+    color: var(--muted-foreground);
+    line-height: 2rem;
+  }
+
+  .pf-hero-subtitle strong {
+    color: var(--pf-fg);
+    font-weight: 600;
+  }
+
+  .pf-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+
+  /* Exact Lovable Hero System-Map Card */
+  .pf-sysmap-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 8px);
+    overflow: hidden;
+    box-shadow: var(--lift-shadow);
+  }
+
+  .pf-sysmap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--hairline);
+    background: var(--card);
+    font-family: var(--pf-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--muted-foreground);
+  }
+
+  .pf-sysmap-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--muted-foreground);
+  }
+
+  .pf-sysmap-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 400 / 372;
+    padding: 1rem;
+    background: var(--card);
+  }
+
+  .pf-sysmap-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .pf-sysmap-edge-idle {
+    fill: none;
+    stroke: var(--foreground);
+    stroke-width: 1;
+    opacity: 0.1;
+    transition:
+      stroke 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .pf-sysmap-edge-active {
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 6;
+    animation: pf-map-dash 1.2s linear infinite;
+    transition:
+      stroke 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .pf-sysmap-btn {
+    position: absolute;
+    width: 34%;
+    max-width: 9rem;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.35rem;
+    border-radius: var(--radius);
+    border: 1px solid color-mix(in oklab, var(--teal) 40%, transparent);
+    background: var(--card);
+    text-align: center;
+    cursor: pointer;
+    transition:
+      border-color 0.3s var(--ease-crisp),
+      background-color 0.3s var(--ease-crisp),
+      box-shadow 0.3s var(--ease-crisp);
+  }
+
+  .pf-sysmap-btn:hover,
+  .pf-sysmap-btn-active {
+    border-color: var(--teal);
+    background: var(--raised);
+    box-shadow: var(--lift-shadow);
+  }
+
+  .pf-sysmap-btn-title {
+    font-family: var(--pf-font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--foreground);
+    white-space: nowrap;
+  }
+
+  .pf-sysmap-btn-sub {
+    font-family: var(--pf-font-mono);
+    font-size: 0.72rem;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+
+  .pf-sysmap-btn-active .pf-sysmap-btn-sub {
+    color: var(--teal-ink);
+  }
+
+  .pf-sysmap-foot {
+    padding: 0.875rem 1rem;
+    border-top: 1px solid var(--hairline);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .pf-sysmap-desc {
+    min-height: 2.8rem;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    color: var(--foreground);
+  }
+
+  .pf-sysmap-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--pf-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--teal-ink);
+    width: fit-content;
+  }
+
+  .pf-sysmap-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Full-width bordered 4-column signals strip */
+  .pf-signal-band {
+    background: var(--pf-bg-elevated);
+    border-top: 1px solid var(--pf-border);
+    border-bottom: 1px solid var(--pf-border);
+  }
+
+  .pf-signal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pf-signal-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 2.35rem 1.75rem;
+    border-right: 1px solid var(--pf-border);
+  }
+
+  .pf-signal-item:first-child {
+    padding-left: 0;
+  }
+
+  .pf-signal-item:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .pf-signal-value {
+    font-family: var(--pf-font-sans);
+    font-size: 3rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--foreground);
+    line-height: 1.04;
+  }
+
+  .pf-signal-label {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    line-height: 1.25rem;
+  }
+
+  .pf-section {
+    padding-block: 5rem;
+    border-bottom: 1px solid var(--pf-border);
+  }
+
+  .pf-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .pf-section-title {
+    margin-top: 1rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    line-height: 1.04;
+  }
+
+  .pf-section-lede {
+    margin-top: 0.75rem;
+    max-width: 52ch;
+    color: var(--pf-fg-muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  .pf-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--pf-fg);
+    white-space: nowrap;
+  }
+
+  .pf-inline-link:hover {
+    color: var(--pf-accent);
+  }
+
+  .pf-cap-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .pf-cap-sticky {
+    position: sticky;
+    top: 7rem;
+  }
+
+  .pf-cap-sticky .pf-section-lede {
+    margin-top: 1rem;
+    max-width: 36rem;
+    font-size: 1rem;
+    line-height: 1.75rem;
+    color: var(--muted-foreground);
+  }
+
+  .pf-cap-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .pf-cap-row {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pf-cap-index {
+    font-family: var(--pf-font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: var(--muted-foreground);
+    padding-top: 0.375rem;
+    transition: color 0.2s ease;
+  }
+
+  .pf-cap-row:hover .pf-cap-index {
+    color: var(--teal-ink);
+  }
+
+  .pf-cap-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: var(--foreground);
+  }
+
+  .pf-cap-desc {
+    margin-top: 0.75rem;
+    max-width: 32rem;
+    font-size: 1rem;
+    line-height: 1.75rem;
+    color: var(--muted-foreground);
+  }
+
+  .pf-cap-meta {
+    margin-top: 1rem;
+    font-family: var(--pf-font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: var(--teal-ink);
+  }
+
+  .pf-cta-section {
+    padding-top: 6rem;
+  }
+
+  @media (min-width: 768px) {
+    .pf-cta-section {
+      padding-top: 9rem;
+    }
+  }
+
+  .pf-cta-banner {
+    position: relative;
+    overflow: hidden;
+    padding: 3.5rem 1.5rem;
+    border-radius: calc(var(--radius) + 12px);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    box-shadow: var(--card-shadow);
+  }
+
+  .pf-cta-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(80% 70% at 50% 20%, #000 20%, transparent 100%);
+    -webkit-mask-image: radial-gradient(80% 70% at 50% 20%, #000 20%, transparent 100%);
+  }
+
+  .pf-cta-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .pf-cta-inner h2 {
+    max-width: 36rem;
+    font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: var(--foreground);
+  }
+
+  .pf-cta-inner p {
+    margin-top: 1rem;
+    max-width: 28rem;
+    font-size: 1rem;
+    line-height: 1.75rem;
+    color: var(--muted-foreground);
+  }
+
+  .pf-cta-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .pf-cta-banner {
+      padding-inline: 3rem;
+    }
+
+    .pf-cta-actions {
+      flex-direction: row;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .pf-cta-banner {
+      padding-block: 5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .pf-cta-inner {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .pf-hero-grid,
+    .pf-cap-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .pf-cap-sticky {
+      position: static;
+    }
+
+    .pf-signal-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pf-signal-item {
+      padding: 1.5rem 1.25rem;
+      border-bottom: 1px solid var(--pf-border);
+    }
+
+    .pf-signal-item:first-child {
+      padding-left: 1.25rem;
+    }
+
+    .pf-signal-item:nth-child(2n) {
+      border-right: none;
+    }
+
+    .pf-cta-banner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .pf-hero-section {
+      padding-block: 3rem 2.75rem;
+    }
+
+    .pf-section {
+      padding-block: 3rem;
+    }
+
+    .pf-section-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .pf-signal-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pf-signal-item {
+      border-right: none;
+      padding-inline: 0;
+    }
+
+    .pf-cap-row {
+      grid-template-columns: 36px minmax(0, 1fr);
+    }
+
+    .pf-cap-meta {
+      grid-column: 2;
+      width: fit-content;
+    }
+
+    .pf-cta-banner {
+      padding: 1.75rem;
+    }
+  }
+}

@@ -1,0 +1,183 @@
+/**
+ * @file theme.css
+ * @description Exact OKLCH design tokens, shadows, and motion curves matched 1:1 to Lovable preview.
+ */
+
+@layer dl-tokens {
+  :root {
+    color-scheme: light;
+    --pf-font-sans: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
+    --pf-font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --radius: 0.75rem;
+    --background: oklch(98.2% 0.003 200);
+    --surface: oklch(96.4% 0.005 210);
+    --card: oklch(99.8% 0.001 200);
+    --raised: oklch(100% 0 0);
+    --foreground: oklch(20% 0.018 240);
+    --muted: oklch(95.5% 0.006 210);
+    --muted-foreground: oklch(47% 0.02 240);
+    --accent: oklch(95.5% 0.022 184);
+    --accent-foreground: oklch(32% 0.055 188);
+    --primary: oklch(51.1% 0.086 186.4);
+    --primary-foreground: oklch(99% 0.004 180);
+    --teal: oklch(60% 0.104 184.7);
+    --teal-ink: oklch(51.1% 0.086 186.4);
+    --teal-soft: oklch(60% 0.104 184.7 / 0.09);
+    --destructive: oklch(55% 0.2 27);
+    --destructive-foreground: oklch(99% 0 0);
+    --border: oklch(25% 0.03 240 / 0.1);
+    --hairline: oklch(25% 0.03 240 / 0.07);
+    --input: oklch(25% 0.03 240 / 0.14);
+    --ring: oklch(60% 0.104 184.7);
+    --highlight: oklch(100% 0 0 / 0.9);
+    --dot: oklch(30% 0.04 230 / 0.16);
+    --card-shadow:
+      inset 0 1px 0 var(--highlight), 0 1px 2px oklch(25% 0.03 240 / 0.04),
+      0 12px 32px -20px oklch(25% 0.03 240 / 0.16);
+    --lift-shadow:
+      inset 0 1px 0 var(--highlight), 0 2px 4px oklch(25% 0.03 240 / 0.04),
+      0 28px 56px -28px oklch(25% 0.04 230 / 0.28);
+    --ease-crisp: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Semantic aliases consumed by existing feature stylesheets */
+    --pf-bg: var(--background);
+    --pf-bg-elevated: var(--surface);
+    --pf-surface: var(--card);
+    --pf-surface-subtle: var(--muted);
+    --pf-surface-hover: var(--raised);
+    --pf-fg: var(--foreground);
+    --pf-fg-secondary: var(--muted-foreground);
+    --pf-fg-muted: var(--muted-foreground);
+    --pf-border: var(--border);
+    --pf-border-strong: var(--input);
+    --pf-accent: var(--primary);
+    --pf-accent-strong: var(--teal-ink);
+    --pf-accent-soft: var(--teal-soft);
+    --pf-accent-glow: var(--teal);
+    --pf-accent-ink: var(--primary-foreground);
+    --pf-cta-dark: var(--foreground);
+    --pf-cta-dark-ink: var(--background);
+    --pf-grid-dot: var(--dot);
+    --pf-header-bg: color-mix(in oklab, var(--background) 80%, transparent);
+    --pf-shadow-sm: var(--card-shadow);
+    --pf-shadow-md: var(--lift-shadow);
+    --pf-danger: var(--destructive);
+    --pf-danger-soft: oklch(55% 0.2 27 / 0.09);
+
+    --pf-radius-sm: 10px;
+    --pf-radius-md: var(--radius);
+    --pf-radius-lg: calc(var(--radius) + 8px);
+    --pf-radius-pill: 9999px;
+    --pf-ease: var(--ease-crisp);
+    --pf-container: 1200px;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --background: oklch(16.8% 0.011 235);
+    --surface: oklch(18.8% 0.012 235);
+    --card: oklch(20.5% 0.013 235);
+    --raised: oklch(23.8% 0.015 232);
+    --foreground: oklch(94.5% 0.006 210);
+    --muted: oklch(24.5% 0.014 235);
+    --muted-foreground: oklch(72.5% 0.016 225);
+    --accent: oklch(28% 0.035 190);
+    --accent-foreground: oklch(92% 0.035 184);
+    --primary: oklch(70.4% 0.123 182.5);
+    --primary-foreground: oklch(17% 0.03 200);
+    --teal: oklch(70.4% 0.123 182.5);
+    --teal-ink: oklch(78% 0.115 182);
+    --teal-soft: oklch(70.4% 0.123 182.5 / 0.1);
+    --destructive: oklch(70% 0.17 24);
+    --destructive-foreground: oklch(17% 0.03 24);
+    --border: oklch(92% 0.02 210 / 0.1);
+    --hairline: oklch(92% 0.02 210 / 0.065);
+    --input: oklch(92% 0.02 210 / 0.15);
+    --ring: oklch(70.4% 0.123 182.5);
+    --highlight: oklch(100% 0 0 / 0.05);
+    --dot: oklch(90% 0.02 200 / 0.11);
+    --card-shadow: inset 0 1px 0 var(--highlight), 0 16px 40px -28px oklch(5% 0.01 235 / 0.8);
+    --lift-shadow: inset 0 1px 0 var(--highlight), 0 32px 64px -30px oklch(4% 0.01 235 / 0.95);
+    --pf-danger-soft: oklch(70% 0.17 24 / 0.12);
+  }
+}
+
+@layer dl-base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: var(--pf-font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  :where(a) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer dl-base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

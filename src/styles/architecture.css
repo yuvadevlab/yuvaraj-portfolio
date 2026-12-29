@@ -1,0 +1,305 @@
+/**
+ * @file architecture.css
+ * @description Interactive layered ecosystem topology SVG, node inspector, pillars, and sequence flows.
+ */
+
+@layer dl-app {
+  @keyframes pf-flow-dash {
+    to {
+      stroke-dashoffset: -28;
+    }
+  }
+
+  .pf-arch-intro {
+    max-width: 68ch;
+  }
+
+  .pf-arch-intro h1 {
+    margin-top: 0.6rem;
+    font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+  }
+
+  .pf-arch-intro p {
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: var(--pf-fg-secondary);
+    line-height: 1.65;
+  }
+
+  .pf-arch-layout {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .pf-topology-frame {
+    padding: 1rem;
+    border-radius: var(--pf-radius-lg);
+    border: 1px solid var(--pf-border-strong);
+    background: var(--pf-surface);
+    box-shadow: var(--pf-shadow-sm);
+    overflow-x: auto;
+  }
+
+  .pf-topology-svg {
+    width: 100%;
+    min-width: 720px;
+    height: auto;
+  }
+
+  .pf-swimlane-bg {
+    fill: var(--pf-bg);
+    stroke: var(--pf-border);
+    stroke-width: 1;
+  }
+
+  .pf-swimlane-label {
+    fill: var(--pf-fg-muted);
+    font-family: var(--pf-font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  .pf-edge-line {
+    fill: none;
+    stroke: var(--pf-border-strong);
+    stroke-width: 1.4;
+    transition:
+      opacity 0.2s var(--pf-ease),
+      stroke 0.2s var(--pf-ease);
+  }
+
+  .pf-edge-active {
+    stroke: var(--pf-accent);
+    stroke-width: 2;
+    stroke-dasharray: 5 5;
+    animation: pf-flow-dash 1.2s linear infinite;
+  }
+
+  .pf-edge-dim {
+    opacity: 0.16;
+  }
+
+  .pf-node-group {
+    cursor: pointer;
+    transition: opacity 0.2s var(--pf-ease);
+  }
+
+  .pf-node-dim {
+    opacity: 0.28;
+  }
+
+  .pf-node-rect {
+    fill: var(--pf-surface);
+    stroke: var(--pf-border-strong);
+    stroke-width: 1.25;
+    transition:
+      stroke 0.18s var(--pf-ease),
+      fill 0.18s var(--pf-ease);
+  }
+
+  .pf-node-group:hover .pf-node-rect,
+  .pf-node-selected .pf-node-rect {
+    stroke: var(--pf-accent);
+    stroke-width: 2;
+    fill: var(--pf-surface-hover);
+  }
+
+  .pf-node-title {
+    fill: var(--pf-fg);
+    font-family: var(--pf-font-sans);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .pf-node-sub {
+    fill: var(--pf-fg-muted);
+    font-family: var(--pf-font-sans);
+    font-size: 9.8px;
+  }
+
+  .pf-node-port {
+    fill: var(--pf-accent);
+    font-family: var(--pf-font-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+  }
+
+  .pf-inspector {
+    position: sticky;
+    top: 5.2rem;
+    padding: 1.35rem;
+    border-radius: var(--pf-radius-lg);
+    border: 1px solid var(--pf-border-strong);
+    background: var(--pf-surface);
+    box-shadow: var(--pf-shadow-md);
+  }
+
+  .pf-inspector-title {
+    margin-top: 0.4rem;
+    font-size: 1.2rem;
+  }
+
+  .pf-inspector-port {
+    margin-left: 0.45rem;
+    font-family: var(--pf-font-mono);
+    font-size: 0.78rem;
+    color: var(--pf-accent);
+  }
+
+  .pf-inspector-desc {
+    margin-top: 0.65rem;
+    font-size: 0.87rem;
+    color: var(--pf-fg-secondary);
+    line-height: 1.55;
+  }
+
+  .pf-inspector-block {
+    margin-top: 0.95rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--pf-border);
+  }
+
+  .pf-inspector-key {
+    font-family: var(--pf-font-mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--pf-fg-muted);
+  }
+
+  .pf-inspector-val {
+    margin-top: 0.28rem;
+    font-size: 0.83rem;
+    color: var(--pf-fg);
+    line-height: 1.5;
+  }
+
+  .pf-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .pf-pillar-card {
+    padding: 1.5rem;
+    border-radius: var(--pf-radius-lg);
+    border: 1px solid var(--pf-border);
+    background: var(--pf-surface);
+    box-shadow: var(--pf-shadow-sm);
+  }
+
+  .pf-pillar-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--pf-font-mono);
+    font-size: 0.7rem;
+    color: var(--pf-accent);
+  }
+
+  .pf-pillar-card h3 {
+    margin-top: 0.75rem;
+    font-size: 1.15rem;
+  }
+
+  .pf-pillar-card p {
+    margin-top: 0.55rem;
+    font-size: 0.9rem;
+    color: var(--pf-fg-secondary);
+    line-height: 1.6;
+  }
+
+  .pf-pillar-list {
+    margin: 1rem 0 0;
+    padding: 0.9rem 0 0;
+    border-top: 1px solid var(--pf-border);
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: var(--pf-fg-muted);
+  }
+
+  .pf-seq-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .pf-seq-card {
+    padding: 1.4rem;
+    border-radius: var(--pf-radius-lg);
+    border: 1px solid var(--pf-border);
+    background: var(--pf-surface);
+  }
+
+  .pf-seq-card h3 {
+    margin-top: 0.5rem;
+    font-size: 1.05rem;
+  }
+
+  .pf-seq-steps {
+    margin-top: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .pf-seq-step {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .pf-seq-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--pf-accent-soft);
+    color: var(--pf-accent);
+    font-family: var(--pf-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pf-seq-actor {
+    font-family: var(--pf-font-mono);
+    font-size: 0.7rem;
+    color: var(--pf-fg);
+    font-weight: 600;
+  }
+
+  .pf-seq-action {
+    margin-top: 0.15rem;
+    font-size: 0.82rem;
+    color: var(--pf-fg-muted);
+    line-height: 1.45;
+  }
+
+  @media (max-width: 1023px) {
+    .pf-arch-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .pf-inspector {
+      position: static;
+    }
+
+    .pf-seq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .pf-pillars-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

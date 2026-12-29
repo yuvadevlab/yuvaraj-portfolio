@@ -1,0 +1,21 @@
+/**
+ * @file index.css
+ * @description Master stylesheet for yuvaraj-portfolio matching fin-ai's W3C Cascade Layer pattern.
+ * Layer order: dl-reset -> dl-tokens -> dl-components -> dl-layout -> dl-utilities -> dl-app.
+ */
+
+/* ── 0. Establish Layer Precedence ───────────────────────────────────────── */
+@layer dl-reset, dl-tokens, dl-components, dl-layout, dl-utilities, dl-app;
+
+/* ── 1. Canonical Design Tokens & UI Preset ──────────────────────────────── */
+@import "@yuva-devlab/ui/preset.css";
+
+/* ── 2. Portfolio Tokens & Modular Styles (each declares @layer dl-app) ──── */
+@import "./theme.css";
+@import "./layout.css";
+@import "./hero.css";
+@import "./projects.css";
+@import "./case-study.css";
+@import "./architecture.css";
+@import "./about.css";
+@import "./contact.css";

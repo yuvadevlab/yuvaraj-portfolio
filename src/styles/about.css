@@ -1,0 +1,226 @@
+/**
+ * @file about.css
+ * @description Clean editorial Skills row matrix (no cramped 5-col boxes), bio layout, timeline, and principles.
+ */
+
+@layer dl-app {
+  /* Airy editorial Skills rows matching the Capabilities visual grammar */
+  .pf-skills-grid {
+    border-top: 1px solid var(--border);
+  }
+
+  .pf-skill-group {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pf-skill-domain {
+    font-family: var(--pf-font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted-foreground);
+  }
+
+  .pf-skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .pf-skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.68rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--foreground);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      transform 0.2s var(--ease-crisp),
+      border-color 0.2s var(--ease-crisp),
+      background-color 0.2s var(--ease-crisp),
+      color 0.2s var(--ease-crisp);
+  }
+
+  .pf-skill-chip:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--teal) 60%, transparent);
+    color: var(--teal-ink);
+  }
+
+  .pf-skill-chip-active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+    transform: translateY(-1px);
+  }
+
+  .pf-skill-chip-active:hover {
+    color: var(--primary-foreground);
+  }
+
+  .pf-skill-level {
+    display: none;
+  }
+
+  .pf-skill-proof {
+    margin-top: 1.5rem;
+    padding: 0.95rem 1.25rem;
+    border-radius: var(--radius);
+    border: 1px solid color-mix(in oklab, var(--teal) 30%, transparent);
+    background: var(--teal-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    animation: pf-foot-swap 0.28s var(--ease-crisp) both;
+  }
+
+  .pf-skill-proof-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .pf-skill-proof-link {
+    padding: 0.25rem 0.68rem;
+    border-radius: 9999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-family: var(--pf-font-mono);
+    font-size: 0.72rem;
+    color: var(--teal-ink);
+  }
+
+  .pf-skill-proof-link:hover {
+    border-color: var(--teal);
+  }
+
+  .pf-bio-header {
+    max-width: 68ch;
+  }
+
+  .pf-bio-header h1 {
+    margin-top: 0.6rem;
+    font-size: clamp(2.15rem, 4.4vw, 3.25rem);
+  }
+
+  .pf-bio-copy {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    font-size: 1rem;
+    color: var(--muted-foreground);
+    line-height: 1.7;
+  }
+
+  .pf-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-left: 1.75rem;
+    border-left: 1px solid var(--input);
+  }
+
+  .pf-timeline-item {
+    position: relative;
+    padding: 1.35rem 1.5rem;
+    border-radius: calc(var(--radius) + 8px);
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--card-shadow);
+  }
+
+  .pf-timeline-dot {
+    position: absolute;
+    left: -2.12rem;
+    top: 1.65rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 4px var(--teal-soft);
+  }
+
+  .pf-timeline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--pf-font-mono);
+    font-size: 0.72rem;
+    color: var(--teal-ink);
+  }
+
+  .pf-timeline-item h3 {
+    margin-top: 0.4rem;
+    font-size: 1.15rem;
+  }
+
+  .pf-timeline-summary {
+    margin-top: 0.45rem;
+    font-size: 0.9rem;
+    color: var(--muted-foreground);
+  }
+
+  .pf-timeline-highlights {
+    margin: 0.85rem 0 0;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    font-size: 0.86rem;
+    color: var(--muted-foreground);
+  }
+
+  .pf-principles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .pf-principle-card {
+    padding: 1.4rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  .pf-principle-card h3 {
+    margin-top: 0.5rem;
+    font-size: 1.05rem;
+  }
+
+  .pf-principle-card p {
+    margin-top: 0.45rem;
+    font-size: 0.88rem;
+    color: var(--muted-foreground);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 767px) {
+    .pf-skill-group {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .pf-principles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
