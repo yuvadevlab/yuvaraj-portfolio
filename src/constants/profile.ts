@@ -20,7 +20,7 @@ export const PROFILE_LINKS = {
 
 /** Default deployment URLs and email sender configuration. */
 export const DEPLOY_DEFAULTS = {
-  SITE_URL: "https://yuvaraj-portfolio-yuvadevlab.vercel.app",
+  SITE_URL: "https://yuvaraj-pattabi.vercel.app",
   CONTACT_FROM_EMAIL: "Yuvaraj Portfolio <onboarding@resend.dev>",
   RESEND_API_URL: "https://api.resend.com/emails",
 } as const;
