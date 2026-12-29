@@ -31,6 +31,6 @@ jobs:
       app-dir: "."
       vercel-org-id: "team_fW0qyZrycvNcoUp9wonfwATQ"
       vercel-project-id: "prj_fzcqmIvIhZuEMxmtxzCES1TNOMXO"
-      staging-alias: "yuvaraj-portfolio-staging.vercel.app"
+      staging-alias: "yuvaraj-pattabi-staging.vercel.app"
       node-version: "24"
     secrets: inherit
