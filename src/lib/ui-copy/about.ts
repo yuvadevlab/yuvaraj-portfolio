@@ -3,28 +3,26 @@
  * @description Centralized UI copy for the About page.
  */
 
+import { EXPERIENCE_YEARS_LABEL } from "@/constants/site";
+
 export const ABOUT_COPY = {
   SEO_TITLE: "About — Yuvaraj Pattabi",
-  SEO_DESCRIPTION:
-    "About Yuvaraj Pattabi: 6+ years of full-stack software engineering, distributed systems, and production AI infrastructure.",
-  BREADCRUMB_HOME: "Home",
-  BREADCRUMB_CURRENT: "About",
-  EYEBROW: "ABOUT",
-  HEADING: "Systems thinking, paired with UI craft.",
-  BIO_PARAGRAPH_ONE:
-    "I’m Yuvaraj Pattabi, a Senior Software & AI Engineer with 6+ years of experience designing full-stack platforms, resilient backend services, and production AI workflows.",
-  BIO_PARAGRAPH_TWO:
-    "Outside my day-to-day engineering work, I build and operate the Yuva DevLab ecosystem — a connected set of production apps covering asymmetric SSO, unified AI routing, financial forecasting, quantitative Python compute, and published design-system packages.",
+  SEO_DESCRIPTION: `About Yuvaraj Pattabi: ${EXPERIENCE_YEARS_LABEL} years across full-stack products, distributed systems, and production AI infrastructure.`,
+  BREADCRUMB_CURRENT: "about",
+  EYEBROW: "About · engineering approach",
+  HEADING_LINE_ONE: "Thoughtful software,",
+  HEADING_LINE_TWO: "built for real conditions.",
+  BIO: `I’m Yuvaraj Pattabi, a Senior Software & AI Engineer with ${EXPERIENCE_YEARS_LABEL} years across full-stack products, distributed systems, and production AI infrastructure. I created the Yuva DevLab ecosystem to explore how shared platform foundations can make independent products more coherent.`,
+  AVAILABILITY: "Available for senior software and AI engineering roles",
   TIMELINE_EYEBROW: "EXPERIENCE",
-  TIMELINE_HEADING: "Career timeline.",
-  TIMELINE_NOTE:
-    "Employer names and bullets marked as placeholders are ready to swap with your final resume history.",
-  PRINCIPLES_EYEBROW: "PRINCIPLES",
-  PRINCIPLES_HEADING: "How I approach engineering.",
+  TIMELINE_HEADING: "Where I’ve worked.",
+  TIMELINE_BADGE: "sample entries",
+  TIMELINE_CURRENT: "current",
+  PRINCIPLES_EYEBROW: "ENGINEERING PRINCIPLES",
+  PRINCIPLES_HEADING: "Calm systems thinking.",
   SKILLS_EYEBROW: "SKILLS MATRIX",
-  SKILLS_HEADING: "Languages, frameworks & infrastructure.",
-  SKILLS_LEDE: "Every skill maps directly to systems built and maintained in production.",
-  CTA_HEADING: "Looking for a Senior Software & AI Engineer?",
-  CTA_PRIMARY: "Get in Touch",
-  CTA_SECONDARY: "Browse Projects",
+  SKILLS_HEADING: "Tools in the system.",
+  CTA_HEADING: "Good systems begin with a useful conversation.",
+  CTA_SUBTITLE: "Share the product, platform, or engineering challenge on your mind.",
+  CTA_PRIMARY: "Get in touch",
 } as const;

@@ -22,6 +22,20 @@ export enum HttpHeaderName {
   REAL_IP = "x-real-ip",
 }
 
+const CAREER_START_YEAR = 2021;
+const CAREER_START_MONTH_INDEX = 6; // July (0-indexed)
+
+/** Compute completed years of experience (Math.floor) from July 2021. */
+export function getExperienceYears(referenceDate: Date = new Date()): number {
+  const elapsedMonths =
+    (referenceDate.getFullYear() - CAREER_START_YEAR) * 12 +
+    (referenceDate.getMonth() - CAREER_START_MONTH_INDEX);
+  return Math.max(1, Math.floor(elapsedMonths / 12));
+}
+
+/** Formatted years of experience label (e.g. "5+"). */
+export const EXPERIENCE_YEARS_LABEL = `${getExperienceYears()}+`;
+
 /** Canonical site configuration constants. */
 export const SITE_CONFIG = {
   NAME: "Yuvaraj Pattabi",
@@ -32,7 +46,7 @@ export const SITE_CONFIG = {
     "Senior Full-Stack & AI Engineer",
     "Senior AI Systems Engineer",
   ],
-  EXPERIENCE_YEARS: "6+",
+  EXPERIENCE_YEARS: EXPERIENCE_YEARS_LABEL,
   ECOSYSTEM_NAME: "Yuva DevLab",
   EMAIL: "yuva.devlab@gmail.com",
   EMAIL_MAILTO: "mailto:yuva.devlab@gmail.com",

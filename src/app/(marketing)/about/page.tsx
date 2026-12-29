@@ -1,11 +1,11 @@
 /**
  * @file page.tsx
- * @description About page featuring bio, experience timeline, engineering principles, and skills matrix.
+ * @description Lovable-matched About page with split hero, timeline, 2x2 principles, and shared skills matrix.
  */
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ENGINEERING_PRINCIPLES, EXPERIENCE_TIMELINE } from "@/constants/experience";
 import { PortfolioRoute } from "@/constants/routes";
 import { InteractiveSkillsMatrix } from "@/features/home/components/InteractiveSkillsMatrix";
@@ -25,54 +25,85 @@ export default function AboutPage() {
       <JsonLdScript data={buildPersonSchema()} />
       <Breadcrumbs items={[{ label: ABOUT_COPY.BREADCRUMB_CURRENT, href: PortfolioRoute.ABOUT }]} />
 
-      <section className="pf-bio-header">
-        <span className="pf-eyebrow">{ABOUT_COPY.EYEBROW}</span>
-        <h1>{ABOUT_COPY.HEADING}</h1>
-        <div className="pf-bio-copy">
-          <p>{ABOUT_COPY.BIO_PARAGRAPH_ONE}</p>
-          <p>{ABOUT_COPY.BIO_PARAGRAPH_TWO}</p>
-        </div>
-      </section>
-
-      <section className="pf-section">
-        <div className="pf-section-head">
-          <div>
-            <span className="pf-eyebrow">{ABOUT_COPY.TIMELINE_EYEBROW}</span>
-            <h2 className="pf-section-title">{ABOUT_COPY.TIMELINE_HEADING}</h2>
-            <p className="pf-section-lede">{ABOUT_COPY.TIMELINE_NOTE}</p>
+      <header className="pf-projects-hero">
+        <div className="pf-projects-hero-grid">
+          <div className="pf-projects-hero-main">
+            <span className="pf-eyebrow pf-eyebrow-dash">{ABOUT_COPY.EYEBROW}</span>
+            <h1 className="pf-projects-title">
+              {ABOUT_COPY.HEADING_LINE_ONE}
+              <span className="pf-projects-title-muted">{ABOUT_COPY.HEADING_LINE_TWO}</span>
+            </h1>
+          </div>
+          <div className="pf-about-bio-col">
+            <p className="pf-projects-subtitle">{ABOUT_COPY.BIO}</p>
+            <p className="pf-avail-line">
+              <span className="pf-status-dot-wrap" aria-hidden="true">
+                <span className="pf-status-dot-ping" />
+                <span className="pf-status-dot" />
+              </span>
+              {ABOUT_COPY.AVAILABILITY}
+            </p>
           </div>
         </div>
-        <div className="pf-timeline">
+      </header>
+
+      <section className="pf-about-timeline-section">
+        <div className="pf-about-section-head">
+          <div>
+            <span className="pf-eyebrow pf-eyebrow-dash">{ABOUT_COPY.TIMELINE_EYEBROW}</span>
+            <h2 className="pf-about-section-title">{ABOUT_COPY.TIMELINE_HEADING}</h2>
+          </div>
+        </div>
+
+        <ol className="pf-timeline">
           {EXPERIENCE_TIMELINE.map((entry) => (
-            <article key={entry.id} className="pf-timeline-item">
-              <span className="pf-timeline-dot" aria-hidden="true" />
-              <div className="pf-timeline-meta">
-                <span>{entry.organization}</span>
-                <span>{entry.period}</span>
+            <li key={entry.id} className="pf-timeline-row">
+              <p className="pf-timeline-period">{entry.period}</p>
+              <div className="pf-timeline-content">
+                <span
+                  className={`pf-timeline-dot${entry.isCurrent ? " pf-timeline-dot-current" : ""}`}
+                  aria-hidden="true"
+                />
+                <h3 className="pf-timeline-role">{entry.role}</h3>
+                <p className="pf-timeline-org">
+                  {entry.organization}
+                  {entry.isCurrent ? (
+                    <span className="pf-timeline-current-tag">{ABOUT_COPY.TIMELINE_CURRENT}</span>
+                  ) : null}
+                </p>
+                {entry.highlights.length > 0 ? (
+                  <ul className="pf-timeline-bullets">
+                    {entry.highlights.map((bullet) => (
+                      <li key={bullet}>
+                        <span className="pf-timeline-dash" aria-hidden="true" />
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                <ul className="pf-timeline-tags">
+                  {entry.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
               </div>
-              <h3>{entry.role}</h3>
-              <p className="pf-timeline-summary">{entry.summary}</p>
-              <ul className="pf-timeline-highlights">
-                {entry.highlights.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      <section className="pf-section">
-        <div className="pf-section-head">
+      <section className="pf-about-principles-section">
+        <div className="pf-about-section-head">
           <div>
-            <span className="pf-eyebrow">{ABOUT_COPY.PRINCIPLES_EYEBROW}</span>
-            <h2 className="pf-section-title">{ABOUT_COPY.PRINCIPLES_HEADING}</h2>
+            <span className="pf-eyebrow pf-eyebrow-dash">{ABOUT_COPY.PRINCIPLES_EYEBROW}</span>
+            <h2 className="pf-about-section-title">{ABOUT_COPY.PRINCIPLES_HEADING}</h2>
           </div>
         </div>
-        <div className="pf-principles-grid">
+
+        <div className="pf-about-principles-grid">
           {ENGINEERING_PRINCIPLES.map((principle) => (
-            <article key={principle.indexLabel} className="pf-principle-card">
-              <span className="pf-eyebrow">{principle.indexLabel}</span>
+            <article key={principle.indexLabel} className="pf-about-principle-cell">
+              <span className="pf-about-principle-index">{principle.indexLabel}</span>
               <h3>{principle.title}</h3>
               <p>{principle.description}</p>
             </article>
@@ -80,31 +111,25 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="pf-section">
-        <div className="pf-section-head">
+      <section className="pf-about-skills-section">
+        <div className="pf-about-section-head">
           <div>
-            <span className="pf-eyebrow">{ABOUT_COPY.SKILLS_EYEBROW}</span>
-            <h2 className="pf-section-title">{ABOUT_COPY.SKILLS_HEADING}</h2>
-            <p className="pf-section-lede">{ABOUT_COPY.SKILLS_LEDE}</p>
+            <span className="pf-eyebrow pf-eyebrow-dash">{ABOUT_COPY.SKILLS_EYEBROW}</span>
+            <h2 className="pf-about-section-title">{ABOUT_COPY.SKILLS_HEADING}</h2>
           </div>
         </div>
         <InteractiveSkillsMatrix />
       </section>
 
-      <section className="pf-cta-banner">
+      <section className="pf-projects-endnote">
         <div>
           <h2>{ABOUT_COPY.CTA_HEADING}</h2>
+          <p>{ABOUT_COPY.CTA_SUBTITLE}</p>
         </div>
-        <div className="pf-cta-actions">
-          <Link href={PortfolioRoute.CONTACT} className="pf-btn pf-btn-primary">
-            {ABOUT_COPY.CTA_PRIMARY}
-            <ArrowRight size={15} />
-          </Link>
-          <Link href={PortfolioRoute.PROJECTS} className="pf-btn pf-btn-outline">
-            {ABOUT_COPY.CTA_SECONDARY}
-            <ArrowUpRight size={15} />
-          </Link>
-        </div>
+        <Link href={PortfolioRoute.CONTACT} className="pf-btn pf-btn-primary">
+          {ABOUT_COPY.CTA_PRIMARY}
+          <ArrowRight size={15} />
+        </Link>
       </section>
     </div>
   );

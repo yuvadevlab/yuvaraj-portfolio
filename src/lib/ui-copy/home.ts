@@ -4,6 +4,7 @@
  */
 
 import { ArchitectureNodeId } from "@/constants/architecture";
+import { EXPERIENCE_YEARS_LABEL, getExperienceYears } from "@/constants/site";
 
 /** Hero preview node shortcut metadata. */
 export interface HeroPreviewItem {
@@ -70,7 +71,12 @@ export interface SignalStat {
 
 /** Engineering signals stat strip items. */
 export const SIGNAL_STATS: readonly SignalStat[] = [
-  { value: "6", suffix: "+", lineOne: "years building", lineTwo: "software systems" },
+  {
+    value: String(getExperienceYears()),
+    suffix: "+",
+    lineOne: "years building",
+    lineTwo: "software systems",
+  },
   { value: "05", suffix: "", lineOne: "connected apps", lineTwo: "and packages" },
   { value: "01", suffix: "", lineOne: "unified AI", lineTwo: "gateway layer" },
   { value: "RS256", suffix: "", lineOne: "JWKS single", lineTwo: "sign-on" },
@@ -79,15 +85,13 @@ export const SIGNAL_STATS: readonly SignalStat[] = [
 /** Home page UI copy catalog. */
 export const HOME_COPY = {
   SEO_TITLE: "Yuvaraj Pattabi — Senior Software & AI Engineer",
-  SEO_DESCRIPTION:
-    "Senior Software & AI Engineer with 6+ years building full-stack platforms, distributed systems, and production AI infrastructure. Creator of the Yuva DevLab ecosystem.",
+  SEO_DESCRIPTION: `Senior Software & AI Engineer with ${EXPERIENCE_YEARS_LABEL} years building full-stack platforms, distributed systems, and production AI infrastructure. Creator of the Yuva DevLab ecosystem.`,
   STATUS_BADGE: "Open to Senior Software & AI Engineer Roles",
   EYEBROW: "YUVA DEVLAB · ENGINEERING PORTFOLIO",
   HERO_HEADING_PREFIX: "Building systems",
   HERO_HEADING_ACCENT: "that hold up",
   HERO_HEADING_SUFFIX: "in production.",
-  HERO_SUBTITLE:
-    "I’m Yuvaraj Pattabi — a Senior Software & AI Engineer with 6+ years building full-stack platforms, distributed systems, and production AI infrastructure. Creator of the Yuva DevLab ecosystem.",
+  HERO_SUBTITLE: `I’m Yuvaraj Pattabi — a Senior Software & AI Engineer with ${EXPERIENCE_YEARS_LABEL} years building full-stack platforms, distributed systems, and production AI infrastructure. Creator of the Yuva DevLab ecosystem.`,
   HERO_CTA_PRIMARY: "View projects",
   HERO_CTA_SECONDARY: "Get in touch",
   HERO_FOOTNOTE: "Thoughtful architecture. High-craft UI. Safe delivery.",
@@ -100,8 +104,7 @@ export const HOME_COPY = {
   HERO_LINE_FOUR: "production.",
   HERO_BIO_PREFIX: "I’m ",
   HERO_BIO_NAME: "Yuvaraj Pattabi",
-  HERO_BIO_SUFFIX:
-    " — a Senior Software & AI Engineer with 6+ years building full-stack platforms, distributed systems, and production AI infrastructure. Creator of the Yuva DevLab ecosystem.",
+  HERO_BIO_SUFFIX: ` — a Senior Software & AI Engineer with ${EXPERIENCE_YEARS_LABEL} years building full-stack platforms, distributed systems, and production AI infrastructure. Creator of the Yuva DevLab ecosystem.`,
   PREVIEW_STATUS: "explore",
   PREVIEW_HEADER_TITLE: "yuva-devlab / system-map",
   PREVIEW_HINT: "Select a service to inspect its runtime boundary",

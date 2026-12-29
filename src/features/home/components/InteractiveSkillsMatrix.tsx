@@ -1,6 +1,6 @@
 /**
  * @file InteractiveSkillsMatrix.tsx
- * @description Domain-grouped skills matrix where selecting a skill links to the repos proving it.
+ * @description Shared Lovable-matched Skills Matrix card with interactive ecosystem proof links.
  */
 
 "use client";
@@ -12,17 +12,17 @@ import { buildProjectRoute } from "@/constants/routes";
 import { type SkillItem, SKILLS_MATRIX } from "@/constants/skills";
 import { HOME_COPY } from "@/lib/ui-copy/home";
 
-/** Interactive technical skills matrix with ecosystem project proof links. */
+/** Shared technical skills matrix rendered on both Home and About pages. */
 export function InteractiveSkillsMatrix() {
   const [selected, setSelected] = useState<SkillItem | null>(null);
 
   return (
     <div>
-      <div className="pf-skills-grid">
+      <dl className="pf-skills-grid">
         {SKILLS_MATRIX.map((group) => (
           <div key={group.domain} className="pf-skill-group">
-            <span className="pf-skill-domain">{group.domain}</span>
-            <div className="pf-skill-list">
+            <dt className="pf-skill-domain">{group.domain}</dt>
+            <dd className="pf-skill-list">
               {group.items.map((skill) => {
                 const isActive = selected?.name === skill.name;
                 return (
@@ -33,30 +33,35 @@ export function InteractiveSkillsMatrix() {
                     onClick={() => setSelected(isActive ? null : skill)}
                     aria-pressed={isActive}
                   >
-                    <span>{skill.name}</span>
-                    <span className="pf-skill-level">{skill.level}</span>
+                    {skill.name}
                   </button>
                 );
               })}
-            </div>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
 
       {selected ? (
         <div className="pf-skill-proof" role="status">
           <div className="pf-skill-proof-links">
             <strong>{selected.name}</strong>
-            <span>— {HOME_COPY.SKILLS_PROOF_PREFIX}</span>
-            {selected.projects.map((slug) => {
-              const project = findProjectBySlug(slug);
-              if (!project) return null;
-              return (
-                <Link key={slug} href={buildProjectRoute(slug)} className="pf-skill-proof-link">
-                  {project.name}
-                </Link>
-              );
-            })}
+            {selected.projects.length > 0 ? (
+              <>
+                <span>— {HOME_COPY.SKILLS_PROOF_PREFIX}</span>
+                {selected.projects.map((slug) => {
+                  const project = findProjectBySlug(slug);
+                  if (!project) return null;
+                  return (
+                    <Link key={slug} href={buildProjectRoute(slug)} className="pf-skill-proof-link">
+                      {project.name}
+                    </Link>
+                  );
+                })}
+              </>
+            ) : (
+              <span>— Production experience across work roles</span>
+            )}
           </div>
           <button type="button" className="pf-copy-btn" onClick={() => setSelected(null)}>
             {HOME_COPY.SKILLS_CLEAR}
