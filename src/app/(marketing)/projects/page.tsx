@@ -24,28 +24,33 @@ export default function ProjectsPage() {
         items={[{ label: PROJECTS_COPY.BREADCRUMB_CURRENT, href: PortfolioRoute.PROJECTS }]}
       />
 
-      <section className="pf-arch-intro">
-        <span className="pf-eyebrow">{PROJECTS_COPY.EYEBROW}</span>
-        <h1>{PROJECTS_COPY.HEADING}</h1>
-        <p>{PROJECTS_COPY.SUBTITLE}</p>
-      </section>
+      <header className="pf-projects-hero">
+        <div className="pf-projects-hero-grid">
+          <div className="pf-projects-hero-main">
+            <span className="pf-eyebrow pf-eyebrow-dash">{PROJECTS_COPY.EYEBROW}</span>
+            <h1 className="pf-projects-title">
+              {PROJECTS_COPY.HEADING_LINE_ONE}
+              <span className="pf-projects-title-muted">{PROJECTS_COPY.HEADING_LINE_TWO}</span>
+            </h1>
+          </div>
+          <p className="pf-projects-subtitle">{PROJECTS_COPY.SUBTITLE}</p>
+        </div>
+      </header>
 
-      <div style={{ marginTop: "2.5rem" }}>
+      <div className="pf-projects-catalog">
         <ProjectsCatalogClient />
       </div>
 
-      <section className="pf-cta-banner">
+      <section className="pf-projects-endnote">
         <div>
-          <span className="pf-eyebrow">{PROJECTS_COPY.ENDNOTE_EYEBROW}</span>
+          <span className="pf-eyebrow pf-eyebrow-dash">{PROJECTS_COPY.ENDNOTE_EYEBROW}</span>
           <h2>{PROJECTS_COPY.ENDNOTE_HEADING}</h2>
           <p>{PROJECTS_COPY.ENDNOTE_BODY}</p>
         </div>
-        <div className="pf-cta-actions">
-          <Link href={PortfolioRoute.ARCHITECTURE} className="pf-btn pf-btn-outline">
-            {PROJECTS_COPY.ENDNOTE_CTA}
-            <ArrowRight size={15} />
-          </Link>
-        </div>
+        <Link href={PortfolioRoute.ARCHITECTURE} className="pf-btn pf-btn-outline">
+          {PROJECTS_COPY.ENDNOTE_CTA}
+          <ArrowRight size={15} />
+        </Link>
       </section>
     </div>
   );

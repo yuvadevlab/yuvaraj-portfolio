@@ -93,11 +93,8 @@ export function TopologyInspector() {
               const end = getNodeCenter(edge.to);
               const midY = (start.cy + end.cy) / 2;
               const isMatch = activeFlow === ArchitectureFlow.ALL || edge.flow === activeFlow;
-              const isTouchingSelected = edge.from === selectedId || edge.to === selectedId;
               const edgeClass = isMatch
-                ? isTouchingSelected || activeFlow !== ArchitectureFlow.ALL
-                  ? "pf-edge-line pf-edge-active"
-                  : "pf-edge-line"
+                ? "pf-edge-line pf-edge-active"
                 : "pf-edge-line pf-edge-dim";
 
               return (

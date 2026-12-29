@@ -43,21 +43,33 @@ export function ProjectsCatalogClient({
           ))}
         </div>
         <span className="pf-filter-count">
-          {String(visible.length).padStart(2, "0")} {countLabel}
+          {String(visible.length).padStart(2, "0")} /{" "}
+          {String(PROJECTS_CATALOG.length).padStart(2, "0")} {countLabel}
         </span>
       </div>
 
       {visible.length === 0 ? (
         <p className="pf-project-summary">{PROJECTS_COPY.EMPTY_STATE}</p>
       ) : (
-        <div className="pf-bento-grid">
-          {visible.map((project, index) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              flagship={active === ProjectCategory.ALL && index === 0}
-            />
-          ))}
+        <div className={active === ProjectCategory.ALL ? "pf-bento-grid-12" : "pf-bento-grid"}>
+          {visible.map((project, index) => {
+            const isAll = active === ProjectCategory.ALL;
+            const spanClass = isAll
+              ? index === 0
+                ? "pf-col-span-12"
+                : index % 2 === 1
+                  ? "pf-col-span-7"
+                  : "pf-col-span-5"
+              : "";
+            return (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                flagship={isAll && index === 0}
+                className={spanClass}
+              />
+            );
+          })}
         </div>
       )}
     </>
