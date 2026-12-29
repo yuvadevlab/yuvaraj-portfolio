@@ -1,21 +1,16 @@
 /**
  * @file ContactForm.tsx
- * @description Standalone contact form submitting to POST /api/contact (Resend REST API).
+ * @description Lovable-matched contact form submitting to POST /api/contact (Resend REST API).
  */
 
 "use client";
 
 import { useState, type SubmitEvent } from "react";
-import { Alert, AlertDescription, Button, Input, Label, Textarea } from "@yuva-devlab/ui";
-import { Check, Send } from "lucide-react";
+import { Alert, AlertDescription, Input, Label, Textarea } from "@yuva-devlab/ui";
+import { ArrowRight, Check } from "lucide-react";
 import { PortfolioRoute } from "@/constants/routes";
 import { HttpHeaderName } from "@/constants/site";
-import {
-  CONTACT_COPY,
-  CONTACT_SUBJECT_OPTIONS,
-  ContactStatus,
-  ContactSubject,
-} from "@/lib/ui-copy/contact";
+import { CONTACT_COPY, ContactStatus } from "@/lib/ui-copy/contact";
 
 /** Accessible contact form with idle, submitting, success, and error states. */
 export function ContactForm() {
@@ -23,7 +18,7 @@ export function ContactForm() {
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState<string>(ContactSubject.ROLE);
+  const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
 
@@ -49,6 +44,7 @@ export function ContactForm() {
       setStatus(ContactStatus.SUCCESS);
       setName("");
       setEmail("");
+      setSubject("");
       setMessage("");
       setWebsite("");
     } catch {
@@ -59,12 +55,12 @@ export function ContactForm() {
 
   if (status === ContactStatus.SUCCESS) {
     return (
-      <div className="pf-form-card pf-form-success" role="status">
+      <section className="pf-form-card pf-form-success" role="status">
         <span className="pf-form-success-icon">
           <Check size={22} />
         </span>
-        <h2>{CONTACT_COPY.FORM_SUCCESS_TITLE}</h2>
-        <p className="pf-project-summary">{CONTACT_COPY.FORM_SUCCESS_BODY}</p>
+        <h2 className="pf-form-heading">{CONTACT_COPY.FORM_SUCCESS_TITLE}</h2>
+        <p className="pf-form-privacy">{CONTACT_COPY.FORM_SUCCESS_BODY}</p>
         <button
           type="button"
           className="pf-btn pf-btn-outline"
@@ -72,14 +68,19 @@ export function ContactForm() {
         >
           {CONTACT_COPY.FORM_SEND_ANOTHER}
         </button>
-      </div>
+      </section>
     );
   }
 
   const isSubmitting = status === ContactStatus.SUBMITTING;
 
   return (
-    <div className="pf-form-card">
+    <section className="pf-form-card" aria-labelledby="contact-form-title">
+      <p className="pf-form-eyebrow">{CONTACT_COPY.FORM_EYEBROW}</p>
+      <h2 id="contact-form-title" className="pf-form-heading">
+        {CONTACT_COPY.FORM_HEADING}
+      </h2>
+
       <form className="pf-form" onSubmit={handleSubmit}>
         <div className="pf-honeypot" aria-hidden="true">
           <label htmlFor="contact-website">{CONTACT_COPY.FORM_HONEYPOT_LABEL}</label>
@@ -93,53 +94,55 @@ export function ContactForm() {
           />
         </div>
 
-        <div className="pf-field">
-          <Label htmlFor="contact-name" className="pf-label">
-            {CONTACT_COPY.FORM_NAME_LABEL}
-          </Label>
-          <Input
-            id="contact-name"
-            className="pf-input"
-            type="text"
-            required
-            minLength={2}
-            placeholder={CONTACT_COPY.FORM_NAME_PLACEHOLDER}
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-          />
-        </div>
+        <div className="pf-form-row-2">
+          <div className="pf-field">
+            <Label htmlFor="contact-name" className="pf-label">
+              {CONTACT_COPY.FORM_NAME_LABEL}
+            </Label>
+            <Input
+              id="contact-name"
+              className="pf-input"
+              type="text"
+              required
+              minLength={2}
+              maxLength={100}
+              placeholder={CONTACT_COPY.FORM_NAME_PLACEHOLDER}
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+            />
+          </div>
 
-        <div className="pf-field">
-          <Label htmlFor="contact-email" className="pf-label">
-            {CONTACT_COPY.FORM_EMAIL_LABEL}
-          </Label>
-          <Input
-            id="contact-email"
-            className="pf-input"
-            type="email"
-            required
-            placeholder={CONTACT_COPY.FORM_EMAIL_PLACEHOLDER}
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-          />
+          <div className="pf-field">
+            <Label htmlFor="contact-email" className="pf-label">
+              {CONTACT_COPY.FORM_EMAIL_LABEL}
+            </Label>
+            <Input
+              id="contact-email"
+              className="pf-input"
+              type="email"
+              required
+              maxLength={254}
+              placeholder={CONTACT_COPY.FORM_EMAIL_PLACEHOLDER}
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+            />
+          </div>
         </div>
 
         <div className="pf-field">
           <Label htmlFor="contact-subject" className="pf-label">
             {CONTACT_COPY.FORM_SUBJECT_LABEL}
           </Label>
-          <select
+          <Input
             id="contact-subject"
-            className="pf-select"
+            className="pf-input"
+            type="text"
+            required
+            maxLength={160}
+            placeholder={CONTACT_COPY.FORM_SUBJECT_PLACEHOLDER}
             value={subject}
             onChange={(event) => setSubject(event.target.value)}
-          >
-            {CONTACT_SUBJECT_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+          />
         </div>
 
         <div className="pf-field">
@@ -149,8 +152,10 @@ export function ContactForm() {
           <Textarea
             id="contact-message"
             className="pf-textarea"
+            rows={6}
             required
             minLength={10}
+            maxLength={8000}
             placeholder={CONTACT_COPY.FORM_MESSAGE_PLACEHOLDER}
             value={message}
             onChange={(event) => setMessage(event.target.value)}
@@ -163,11 +168,18 @@ export function ContactForm() {
           </Alert>
         ) : null}
 
-        <Button type="submit" className="pf-btn pf-btn-primary" disabled={isSubmitting}>
-          <Send size={15} />
-          {isSubmitting ? CONTACT_COPY.FORM_SUBMITTING : CONTACT_COPY.FORM_SUBMIT}
-        </Button>
+        <div className="pf-form-footer">
+          <p className="pf-form-privacy">{CONTACT_COPY.FORM_PRIVACY_NOTE}</p>
+          <button
+            type="submit"
+            className="pf-btn pf-btn-primary pf-form-submit"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? CONTACT_COPY.FORM_SUBMITTING : CONTACT_COPY.FORM_SUBMIT}
+            <ArrowRight size={16} />
+          </button>
+        </div>
       </form>
-    </div>
+    </section>
   );
 }

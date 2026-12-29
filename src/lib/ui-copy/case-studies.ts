@@ -176,7 +176,7 @@ export const CASE_STUDY_LABELS = {
   TOC_LABEL: "On this page",
   ROLE_LABEL: "ROLE / FOCUS",
   STACK_LABEL: "STACK / SYSTEMS",
-  LIVE_CTA: "Live staging",
+  LIVE_CTA: "Live app",
   REPO_CTA: "GitHub repo",
   VIEW_ARCH_CTA: "View ecosystem architecture",
   SECTION_PROBLEM_TITLE: "The system needed a clearer boundary.",
