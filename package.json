@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "author": "yuva.devlab@gmail.com",
+  "packageManager": "pnpm@12.5.1",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
