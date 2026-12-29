@@ -52,7 +52,7 @@ const SYSTEM_MAP_NODES: readonly SystemMapNode[] = [
   {
     slug: ProjectSlug.QUANT_AI,
     title: "QuantAI",
-    subtitle: "engine :8003",
+    subtitle: "engine :8004",
     description:
       "Indian-market research workstation, prediction ledger, and FastAPI Black-76 compute engine.",
     left: "80.5%",

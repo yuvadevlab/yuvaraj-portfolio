@@ -15,10 +15,10 @@ export interface HeroPreviewItem {
 
 /** Highlighted nodes shown inside the interactive Hero Systems Preview. */
 export const HERO_PREVIEW_NODES: readonly HeroPreviewItem[] = [
-  { id: ArchitectureNodeId.PORTAL_API, shortLabel: "Portal SSO", portLabel: ":4000" },
+  { id: ArchitectureNodeId.PORTAL_API, shortLabel: "Portal SSO", portLabel: ":4001" },
   { id: ArchitectureNodeId.AI_GATEWAY, shortLabel: "AI Gateway", portLabel: ":8002" },
-  { id: ArchitectureNodeId.FIN_API, shortLabel: "FinAI API", portLabel: ":4001" },
-  { id: ArchitectureNodeId.QUANT_ENGINE, shortLabel: "Quant Engine", portLabel: ":8003" },
+  { id: ArchitectureNodeId.FIN_API, shortLabel: "FinAI API", portLabel: ":4003" },
+  { id: ArchitectureNodeId.QUANT_ENGINE, shortLabel: "Quant Engine", portLabel: ":8004" },
   { id: ArchitectureNodeId.SHARED_PKGS, shortLabel: "devlab-shared", portLabel: "npm" },
 ] as const;
 

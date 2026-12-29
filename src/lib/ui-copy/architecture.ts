@@ -98,9 +98,9 @@ export const TOPOLOGY_SERVICES: readonly TopologyServiceNode[] = [
   {
     id: "quant-engine",
     name: "quant-engine",
-    subtitle: "Compute · :8003",
+    subtitle: "Compute · :8004",
     category: "COMPUTE SERVICE",
-    port: ":8003",
+    port: ":8004",
     slug: ProjectSlug.QUANT_AI,
     responsibility:
       "Python FastAPI service computing deterministic EMA, ATR, setup scans, Black-76 options Greeks, IV solving, and backtests.",

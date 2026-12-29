@@ -20,7 +20,7 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-Open `http://localhost:3005`.
+Open `http://localhost:3000`.
 
 ## Verification
 

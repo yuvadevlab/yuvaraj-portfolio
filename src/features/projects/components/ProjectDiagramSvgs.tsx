@@ -178,7 +178,7 @@ export function FinAiDiagram() {
   );
 }
 
-/** QuantAI actuals-to-forecast chart driven by the Python compute engine (:8003). */
+/** QuantAI actuals-to-forecast chart driven by the Python compute engine (:8004). */
 export function QuantAiDiagram() {
   return (
     <div className="pf-dg-chart-wrap">
