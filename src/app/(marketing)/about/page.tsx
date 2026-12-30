@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ENGINEERING_PRINCIPLES, EXPERIENCE_TIMELINE } from "@/constants/experience";
-import { PortfolioRoute } from "@/constants/routes";
+import { AboutSectionId, PortfolioRoute } from "@/constants/routes";
 import { InteractiveSkillsMatrix } from "@/features/home/components/InteractiveSkillsMatrix";
 import { Breadcrumbs } from "@/features/layout/components/Breadcrumbs";
 import { buildPersonSchema, JsonLdScript } from "@/lib/seo/json-ld";
@@ -47,7 +47,7 @@ export default function AboutPage() {
         </div>
       </header>
 
-      <section className="pf-about-timeline-section">
+      <section id={AboutSectionId.EXPERIENCE} className="pf-about-timeline-section">
         <div className="pf-about-section-head">
           <div>
             <span className="pf-eyebrow pf-eyebrow-dash">{ABOUT_COPY.TIMELINE_EYEBROW}</span>

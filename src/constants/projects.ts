@@ -3,6 +3,10 @@
  * @description Project enums and structured metadata catalog for the Yuva DevLab ecosystem.
  */
 
+import { ECOSYSTEM_APP_URLS, resolveDeployEnv } from "@/constants/profile";
+
+const ACTIVE_APP_URLS = ECOSYSTEM_APP_URLS[resolveDeployEnv()];
+
 /** Canonical project slugs. */
 export enum ProjectSlug {
   DEVLAB_PORTAL = "devlab-portal",
@@ -68,7 +72,7 @@ export const PROJECTS_CATALOG: readonly ProjectMeta[] = [
       "The Identity Provider (IdP) and control plane for the Yuva DevLab ecosystem — issuing 2048-bit RS256 JWTs with thumbprint kid rotation, managing multi-tenant RBAC and allowedApps, syncing RegisteredApp lifecycle updates to AI Studio, and issuing SHA-256 hashed dlk_* M2M API keys.",
     tags: ["OIDC · RS256", "NestJS 11", "dlk_* Keys", "Prisma 7"],
     services: ["portal-web", "portal-api", "Neon DB"],
-    liveUrl: "https://portal-yuvadevlab.vercel.app",
+    liveUrl: ACTIVE_APP_URLS.DEVLAB_PORTAL,
     repoUrl: "https://github.com/yuvadevlab/devlab-portal",
     featured: true,
     flagship: true,
@@ -85,7 +89,7 @@ export const PROJECTS_CATALOG: readonly ProjectMeta[] = [
       "Centralized AI control plane and SSE streaming gateway decoupling consumer apps from provider SDKs — validating Portal RS256 JWTs and dlk_* M2M keys, decrypting provider keys via AES-256-GCM, routing across OpenAI/Anthropic/Gemini/Groq/Ollama with fallback chains, and ingesting AgentRun, LlmAttempt, and ToolExecution telemetry.",
     tags: ["AI Gateway", "AES-256-GCM", "AI Profiles", "Telemetry"],
     services: ["studio-web", "studio-api", "ai-gateway"],
-    liveUrl: "https://ai-studio-yuvadevlab.vercel.app",
+    liveUrl: ACTIVE_APP_URLS.DEVLAB_AI_STUDIO,
     repoUrl: "https://github.com/yuvadevlab/devlab-ai-studio",
     featured: true,
     flagship: false,
@@ -102,7 +106,7 @@ export const PROJECTS_CATALOG: readonly ProjectMeta[] = [
       "Personal and family wealth intelligence built on a pure zero-I/O math core (@fin-ai/finance-engine), double-entry integer-cent bookkeeping, and an SSE AI Financial Advisor. Mutating actions follow a strict two-phase human-in-the-loop confirmation protocol, alongside a workspace-scoped MCP JSON-RPC endpoint (POST /mcp).",
     tags: ["Agentic Finance", "MCP Tools", "2-Phase Confirm", "AI Gateway"],
     services: ["fin-ai-web", "fin-ai-api", "Neon DB"],
-    liveUrl: "https://fin-ai-yuvadevlab.vercel.app",
+    liveUrl: ACTIVE_APP_URLS.FIN_AI,
     repoUrl: "https://github.com/yuvadevlab/fin-ai",
     featured: true,
     flagship: false,
@@ -119,7 +123,7 @@ export const PROJECTS_CATALOG: readonly ProjectMeta[] = [
       "A polyglot research workstation combining delayed public market context, a PostgreSQL prediction lifecycle ledger, and explicit DataFreshness states. A dedicated Python FastAPI quant-engine computes EMA, ATR, setup scans, Black-76 options Greeks, IV solving, and scenario backtests, with read-only MCP and AI explanations via AI Studio Gateway.",
     tags: ["FastAPI", "Black-76", "NestJS", "MCP"],
     services: ["quant-ai-web", "quant-ai-api", "quant-engine"],
-    liveUrl: "https://quant-ai-yuvadevlab.vercel.app",
+    liveUrl: ACTIVE_APP_URLS.QUANT_AI,
     repoUrl: "https://github.com/yuvadevlab/quant-ai",
     featured: true,
     flagship: true,
