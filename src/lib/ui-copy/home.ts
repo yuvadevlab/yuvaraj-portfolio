@@ -10,16 +10,16 @@ import { EXPERIENCE_YEARS_LABEL, getExperienceYears } from "@/constants/site";
 export interface HeroPreviewItem {
   readonly id: ArchitectureNodeId;
   readonly shortLabel: string;
-  readonly portLabel: string;
+  readonly runtimeLabel: string;
 }
 
 /** Highlighted nodes shown inside the interactive Hero Systems Preview. */
 export const HERO_PREVIEW_NODES: readonly HeroPreviewItem[] = [
-  { id: ArchitectureNodeId.PORTAL_API, shortLabel: "Portal SSO", portLabel: ":4001" },
-  { id: ArchitectureNodeId.AI_GATEWAY, shortLabel: "AI Gateway", portLabel: ":8002" },
-  { id: ArchitectureNodeId.FIN_API, shortLabel: "FinAI API", portLabel: ":4003" },
-  { id: ArchitectureNodeId.QUANT_ENGINE, shortLabel: "Quant Engine", portLabel: ":8004" },
-  { id: ArchitectureNodeId.SHARED_PKGS, shortLabel: "devlab-shared", portLabel: "npm" },
+  { id: ArchitectureNodeId.PORTAL_API, shortLabel: "Portal SSO", runtimeLabel: "RS256 · SSO" },
+  { id: ArchitectureNodeId.AI_GATEWAY, shortLabel: "AI Gateway", runtimeLabel: "SSE · LLM" },
+  { id: ArchitectureNodeId.FIN_API, shortLabel: "FinAI API", runtimeLabel: "Ledger · MCP" },
+  { id: ArchitectureNodeId.QUANT_ENGINE, shortLabel: "Quant Engine", runtimeLabel: "FastAPI" },
+  { id: ArchitectureNodeId.SHARED_PKGS, shortLabel: "devlab-shared", runtimeLabel: "npm" },
 ] as const;
 
 /** Expertise row descriptor. */
@@ -50,7 +50,7 @@ export const EXPERTISE_ITEMS: readonly ExpertiseItem[] = [
     title: "AI engineering",
     description:
       "Provider-agnostic LLM routing, BYOK patterns, and the observability production systems need.",
-    meta: "gateway :8002 · BYOK",
+    meta: "ai-gateway · BYOK",
   },
   {
     indexLabel: "04",

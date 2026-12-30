@@ -78,7 +78,7 @@ export function AiStudioDiagram() {
         className="pf-flow-line"
       />
 
-      <DiagramBox x={134} y={6} w={128} h={38} title="portal :4000" sub="jwks · dlk_*" />
+      <DiagramBox x={134} y={6} w={128} h={38} title="portal-api" sub="jwks · dlk_*" />
       <path
         d="M198 56 V44"
         fill="none"
@@ -87,7 +87,7 @@ export function AiStudioDiagram() {
         className="pf-flow-line"
       />
 
-      <DiagramBox x={134} y={56} w={128} h={44} title="gateway :8002" sub="stream · mcp" accent />
+      <DiagramBox x={134} y={56} w={128} h={44} title="ai-gateway" sub="stream · mcp" accent />
 
       <path
         d="M198 100 V112"
@@ -96,7 +96,7 @@ export function AiStudioDiagram() {
         strokeWidth="1.5"
         className="pf-flow-line"
       />
-      <DiagramBox x={134} y={112} w={128} h={38} title="studio :4002" sub="profiles · byok" />
+      <DiagramBox x={134} y={112} w={128} h={38} title="studio-api" sub="profiles · byok" />
 
       <path
         d="M262 78 C289 78, 289 30, 316 30"
@@ -139,7 +139,7 @@ export function FinAiDiagram() {
         strokeWidth="1.5"
         className="pf-flow-line"
       />
-      <DiagramBox x={304} y={18} w={106} h={42} title="fin-ai :4001" sub="ledger write" />
+      <DiagramBox x={304} y={18} w={106} h={42} title="fin-ai-api" sub="ledger write" />
 
       <DiagramBox x={6} y={94} w={96} h={42} title={'"spent ₹450"'} sub="chat ui" />
       <path
@@ -149,7 +149,7 @@ export function FinAiDiagram() {
         strokeWidth="1.5"
         className="pf-flow-line"
       />
-      <DiagramBox x={116} y={94} w={96} h={42} title="gateway :8002" sub="sse · llm" accent />
+      <DiagramBox x={116} y={94} w={96} h={42} title="ai-gateway" sub="sse · llm" accent />
       <path
         d="M212 115 H226"
         fill="none"
@@ -178,7 +178,7 @@ export function FinAiDiagram() {
   );
 }
 
-/** QuantAI actuals-to-forecast chart driven by the Python compute engine (:8004). */
+/** QuantAI actuals-to-forecast chart driven by the Python compute engine. */
 export function QuantAiDiagram() {
   return (
     <div className="pf-dg-chart-wrap">

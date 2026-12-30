@@ -34,7 +34,7 @@ const SYSTEM_MAP_NODES: readonly SystemMapNode[] = [
   {
     slug: ProjectSlug.DEVLAB_AI_STUDIO,
     title: "AI Gateway",
-    subtitle: ":8002",
+    subtitle: "SSE · LLM proxy",
     description:
       "SSE streaming gateway with versioned AI profiles, AES-256-GCM BYOK vault, and run telemetry.",
     left: "50%",
@@ -52,7 +52,7 @@ const SYSTEM_MAP_NODES: readonly SystemMapNode[] = [
   {
     slug: ProjectSlug.QUANT_AI,
     title: "QuantAI",
-    subtitle: "engine :8004",
+    subtitle: "Python · FastAPI",
     description:
       "Indian-market research workstation, prediction ledger, and FastAPI Black-76 compute engine.",
     left: "80.5%",

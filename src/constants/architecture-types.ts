@@ -44,7 +44,6 @@ export interface ArchitectureNode {
   readonly id: ArchitectureNodeId;
   readonly label: string;
   readonly subtitle: string;
-  readonly port: string;
   readonly tier: ArchitectureTier;
   readonly runtime: string;
   readonly flows: readonly Exclude<ArchitectureFlow, ArchitectureFlow.ALL>[];
