@@ -213,13 +213,30 @@
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    padding-top: 12px;
-    padding-bottom: 12px;
-    margin-left: 20px;
-    margin-right: 20px;
   }
 
   .pf-nav-link {
+    padding: 0.375rem 0.875rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: calc(1.25 / 0.875);
+    color: var(--muted-foreground);
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .pf-nav-link:hover {
+    color: var(--foreground);
+  }
+
+  .pf-nav-link-active {
+    color: var(--foreground);
+    background: var(--muted);
+  }
+
+  .pf-mobile-drawer .pf-nav-link {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -230,6 +247,7 @@
     color: var(--foreground);
     padding-block: calc(var(--spacing) * 3.5);
     padding-inline: 0.375rem 0.875rem;
+    border-radius: 0;
     border-bottom: 1px solid var(--hairline);
     border-bottom-style: solid;
     border-bottom-width: 1px;
@@ -238,15 +256,16 @@
       background-color 0.2s ease;
   }
 
-  .pf-nav-link:hover {
+  .pf-mobile-drawer .pf-nav-link:hover {
     color: var(--primary);
   }
 
-  .pf-nav-link-active {
+  .pf-mobile-drawer .pf-nav-link-active {
     color: var(--primary);
+    background-color: transparent;
   }
 
-  .pf-nav-link:last-child {
+  .pf-mobile-drawer .pf-nav-link:last-child {
     border-bottom: none;
   }
 
@@ -254,6 +273,11 @@
     font-family: var(--pf-font-mono);
     font-size: 0.68rem;
     opacity: 0.6;
+    display: none;
+  }
+
+  .pf-mobile-drawer .pf-nav-route {
+    display: inline;
   }
 
   .pf-header-actions {
@@ -304,7 +328,10 @@
     right: 0;
     z-index: 50;
     flex-direction: column;
-    padding: 0.75rem 1.5rem 1.25rem;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
     background: var(--pf-surface);
     max-height: calc(100dvh - 4.5rem);
     overflow-y: auto;
@@ -321,6 +348,12 @@
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+  }
+
+  @media (min-width: 1024px) {
+    .pf-mobile-drawer {
+      display: none !important;
+    }
   }
 
   .pf-icon-btn svg {

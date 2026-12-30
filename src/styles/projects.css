@@ -119,7 +119,7 @@
   }
 
   .pf-projects-title {
-    margin: 1rem 0 0;
+    margin: 1.25rem 0 0;
     font-size: clamp(2.6rem, 6.5vw, 4.75rem);
     font-weight: 600;
     line-height: 1.04;
@@ -521,7 +521,7 @@
   /* Tablet: hero stays 12-col grid with adjusted spans, bento 2-col, flagship row-reverse */
   @media (min-width: 768px) and (max-width: 1023px) {
     .pf-projects-hero-grid {
-      gap: 1.5rem;
+      gap: 2rem;
     }
 
     .pf-projects-hero-main {
@@ -533,7 +533,7 @@
     }
 
     .pf-projects-title {
-      font-size: clamp(2.2rem, 5vw, 3.75rem);
+      font-size: clamp(2.6rem, 6.5vw, 4.75rem);
     }
 
     .pf-bento-grid-12 {

@@ -27,15 +27,10 @@ export default function HomePage() {
               <span>{HOME_COPY.STATUS_BADGE}</span>
             </div>
             <h1 className="pf-hero-title">
-              {HOME_COPY.HERO_LINE_ONE}
-              <br />
-              {HOME_COPY.HERO_LINE_TWO}{" "}
-              <span className="pf-hero-accent">{HOME_COPY.HERO_ACCENT_ONE}</span>
-              <br />
+              {HOME_COPY.HERO_LINE_ONE} {HOME_COPY.HERO_LINE_TWO}{" "}
+              <span className="pf-hero-accent">{HOME_COPY.HERO_ACCENT_ONE}</span>{" "}
               <span className="pf-hero-accent">{HOME_COPY.HERO_ACCENT_TWO}</span>{" "}
-              {HOME_COPY.HERO_LINE_THREE}
-              <br />
-              {HOME_COPY.HERO_LINE_FOUR}
+              {HOME_COPY.HERO_LINE_THREE} {HOME_COPY.HERO_LINE_FOUR}
             </h1>
             <p className="pf-hero-subtitle">
               {HOME_COPY.HERO_BIO_PREFIX}
