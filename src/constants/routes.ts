@@ -15,11 +15,19 @@ export enum PortfolioRoute {
   API_HEALTH = "/api/health",
 }
 
+/** Section anchor IDs on the About page. */
+export enum AboutSectionId {
+  EXPERIENCE = "experience",
+}
+
 /** Query parameter keys used across portfolio routes. */
 export enum PortfolioQueryParam {
   CATEGORY = "category",
   SUBJECT = "subject",
 }
+
+/** Direct link to the experience timeline section on About. */
+export const ABOUT_EXPERIENCE_ROUTE = `${PortfolioRoute.ABOUT}#${AboutSectionId.EXPERIENCE}`;
 
 /** Build a case-study route path for a given project slug. */
 export function buildProjectRoute(slug: string): string {

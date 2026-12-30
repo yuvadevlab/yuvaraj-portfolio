@@ -120,6 +120,8 @@ export const HOME_COPY = {
   SKILLS_LEDE: "Hover or click any skill to highlight which ecosystem repositories use it.",
   SKILLS_CLEAR: "Clear filter",
   SKILLS_PROOF_PREFIX: "Used in:",
+  SKILLS_WORK_EXPERIENCE: "Production experience across work roles",
+  SKILLS_VIEW_EXPERIENCE: "View experience",
   EXPERTISE_EYEBROW: "How I work",
   EXPERTISE_HEADING: "Engineering, end to end.",
   EXPERTISE_LEDE: "A systems view from product surface to production infrastructure.",

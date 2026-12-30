@@ -8,7 +8,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { findProjectBySlug } from "@/constants/projects";
-import { buildProjectRoute } from "@/constants/routes";
+import { ABOUT_EXPERIENCE_ROUTE, buildProjectRoute } from "@/constants/routes";
 import { type SkillItem, SKILLS_MATRIX } from "@/constants/skills";
 import { HOME_COPY } from "@/lib/ui-copy/home";
 
@@ -60,7 +60,12 @@ export function InteractiveSkillsMatrix() {
                 })}
               </>
             ) : (
-              <span>— Production experience across work roles</span>
+              <>
+                <span>— {HOME_COPY.SKILLS_WORK_EXPERIENCE}</span>
+                <Link href={ABOUT_EXPERIENCE_ROUTE} className="pf-skill-proof-link">
+                  {HOME_COPY.SKILLS_VIEW_EXPERIENCE}
+                </Link>
+              </>
             )}
           </div>
           <button type="button" className="pf-copy-btn" onClick={() => setSelected(null)}>
