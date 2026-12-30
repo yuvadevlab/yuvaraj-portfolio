@@ -187,8 +187,8 @@ export function TopologyInspector() {
             <h3 className="pf-inspector-title">{selected.name}</h3>
           </div>
           <div className="pf-inspector-port-col">
-            <span className="pf-inspector-key">{ARCHITECTURE_COPY.INSPECTOR_PORT_LABEL}</span>
-            <span className="pf-inspector-port">{selected.port}</span>
+            <span className="pf-inspector-key">{ARCHITECTURE_COPY.INSPECTOR_RUNTIME_LABEL}</span>
+            <span className="pf-inspector-port">{selected.runtime}</span>
           </div>
         </div>
 

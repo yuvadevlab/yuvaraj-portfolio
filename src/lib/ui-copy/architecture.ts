@@ -11,7 +11,7 @@ export interface TopologyServiceNode {
   readonly name: string;
   readonly subtitle: string;
   readonly category: string;
-  readonly port: string;
+  readonly runtime: string;
   readonly slug: ProjectSlug;
   readonly responsibility: string;
   readonly authFlow: string;
@@ -26,7 +26,7 @@ export const TOPOLOGY_SERVICES: readonly TopologyServiceNode[] = [
     name: "devlab-portal",
     subtitle: "Identity & access",
     category: "IDENTITY & ACCESS",
-    port: "—",
+    runtime: "RS256 · JWKS",
     slug: ProjectSlug.DEVLAB_PORTAL,
     responsibility:
       "Central OIDC/RS256 identity provider, multi-tenant RBAC console, app registry, and SHA-256 dlk_* API key control plane.",
@@ -41,7 +41,7 @@ export const TOPOLOGY_SERVICES: readonly TopologyServiceNode[] = [
     name: "devlab-ai-studio",
     subtitle: "Console · web + API",
     category: "AI CONTROL PLANE",
-    port: "—",
+    runtime: "Console · API",
     slug: ProjectSlug.DEVLAB_AI_STUDIO,
     responsibility:
       "Admin console and API managing versioned AI profiles, AES-256-GCM BYOK provider vault, monthly budgets, and run telemetry ingestion.",
@@ -53,9 +53,9 @@ export const TOPOLOGY_SERVICES: readonly TopologyServiceNode[] = [
   {
     id: "ai-gateway",
     name: "ai-gateway",
-    subtitle: "Streaming · :8002",
+    subtitle: "SSE · LLM proxy",
     category: "INFERENCE GATEWAY",
-    port: ":8002",
+    runtime: "SSE · LLM Proxy",
     slug: ProjectSlug.DEVLAB_AI_STUDIO,
     responsibility:
       "Dedicated SSE streaming gateway resolving active profiles, decrypting BYOK keys, discovering MCP tools, and routing across LLM providers.",
@@ -70,7 +70,7 @@ export const TOPOLOGY_SERVICES: readonly TopologyServiceNode[] = [
     name: "fin-ai",
     subtitle: "Product · agentic MCP",
     category: "PRODUCT SURFACE",
-    port: "—",
+    runtime: "Ledger · MCP",
     slug: ProjectSlug.FIN_AI,
     responsibility:
       "Agentic personal finance platform with double-entry integer-cent ledger, pure math core, and two-phase AI approvals.",
@@ -85,7 +85,7 @@ export const TOPOLOGY_SERVICES: readonly TopologyServiceNode[] = [
     name: "quant-ai",
     subtitle: "Product · web + API",
     category: "PRODUCT SURFACE",
-    port: "—",
+    runtime: "Next.js · NestJS",
     slug: ProjectSlug.QUANT_AI,
     responsibility:
       "Indian-market research workstation with delayed public market context, prediction lifecycle ledger, SSE updates, and read-only MCP.",
@@ -98,9 +98,9 @@ export const TOPOLOGY_SERVICES: readonly TopologyServiceNode[] = [
   {
     id: "quant-engine",
     name: "quant-engine",
-    subtitle: "Compute · :8004",
+    subtitle: "Python · FastAPI",
     category: "COMPUTE SERVICE",
-    port: ":8004",
+    runtime: "Python · FastAPI",
     slug: ProjectSlug.QUANT_AI,
     responsibility:
       "Python FastAPI service computing deterministic EMA, ATR, setup scans, Black-76 options Greeks, IV solving, and backtests.",
@@ -115,7 +115,7 @@ export const TOPOLOGY_SERVICES: readonly TopologyServiceNode[] = [
     name: "devlab-shared",
     subtitle: "Platform packages",
     category: "SHARED FOUNDATIONS",
-    port: "npm",
+    runtime: "npm · 20 pkgs",
     slug: ProjectSlug.DEVLAB_SHARED,
     responsibility:
       "20 published @yuva-devlab/* packages: tokens, pure CSS UI, auth-client/server/py, agent-ui, logger, errors, and resilience.",
@@ -154,7 +154,7 @@ export const DESIGN_PRINCIPLES: readonly DesignPrincipleItem[] = [
     title: "One AI gateway pattern",
     description:
       "Provider-specific LLM requests sit behind a shared gateway, with routing, BYOK handling, and observability in one place.",
-    meta: ":8002",
+    meta: "SSE · BYOK",
     spanClass: "pf-col-span-5",
   },
   {
@@ -197,7 +197,7 @@ export const ARCHITECTURE_COPY = {
   TOPO_EDGE_IDENTITY: "identity",
   TOPO_EDGE_GATEWAY: "gateway",
   TOPO_EDGE_COMPUTE: "compute",
-  INSPECTOR_PORT_LABEL: "PORT",
+  INSPECTOR_RUNTIME_LABEL: "RUNTIME",
   INSPECTOR_RESP_LABEL: "RESPONSIBILITY",
   INSPECTOR_AUTH_LABEL: "AUTH FLOW",
   INSPECTOR_DEPS_LABEL: "KEY DEPENDENCIES",
