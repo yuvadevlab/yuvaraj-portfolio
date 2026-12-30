@@ -213,27 +213,47 @@
     display: flex;
     align-items: center;
     gap: 0.25rem;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    margin-left: 20px;
+    margin-right: 20px;
   }
 
   .pf-nav-link {
-    padding: 0.375rem 0.875rem;
-    border-radius: 9999px;
-    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+    font-size: 1rem;
     font-weight: 400;
     line-height: calc(1.25 / 0.875);
-    color: var(--muted-foreground);
+    color: var(--foreground);
+    padding-block: calc(var(--spacing) * 3.5);
+    padding-inline: 0.375rem 0.875rem;
+    border-bottom: 1px solid var(--hairline);
+    border-bottom-style: solid;
+    border-bottom-width: 1px;
     transition:
       color 0.2s ease,
       background-color 0.2s ease;
   }
 
   .pf-nav-link:hover {
-    color: var(--foreground);
+    color: var(--primary);
   }
 
   .pf-nav-link-active {
-    color: var(--foreground);
-    background: var(--muted);
+    color: var(--primary);
+  }
+
+  .pf-nav-link:last-child {
+    border-bottom: none;
+  }
+
+  .pf-nav-route {
+    font-family: var(--pf-font-mono);
+    font-size: 0.68rem;
+    opacity: 0.6;
   }
 
   .pf-header-actions {
@@ -261,7 +281,7 @@
   }
 
   .pf-icon-btn:hover {
-    border-color: color-mix(in oklab, var(--teal) 50%, transparent);
+    border-color: var(--border);
   }
 
   .pf-icon-btn:active {
@@ -272,17 +292,45 @@
     display: none;
   }
 
+  .pf-menu-btn:hover {
+    border-color: var(--border);
+  }
+
   .pf-mobile-drawer {
-    display: none;
+    display: flex;
+    position: fixed;
+    top: 4.5rem;
+    left: 0;
+    right: 0;
+    z-index: 50;
     flex-direction: column;
-    gap: 0.25rem;
     padding: 0.75rem 1.5rem 1.25rem;
-    border-top: 1px solid var(--pf-border);
     background: var(--pf-surface);
+    max-height: calc(100dvh - 4.5rem);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s var(--ease-crisp),
+      transform 0.2s var(--ease-crisp),
+      visibility 0.2s var(--ease-crisp);
   }
 
   .pf-mobile-drawer-open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .pf-icon-btn svg {
+    transition:
+      transform 0.2s var(--ease-crisp),
+      opacity 0.2s var(--ease-crisp);
+  }
+
+  .pf-menu-btn[aria-expanded="true"] svg {
+    transform: rotate(90deg);
   }
 
   .pf-footer {

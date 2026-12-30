@@ -492,6 +492,46 @@
     color: var(--foreground);
   }
 
+  /* Tablet: reduce case section padding, scale hero and flow */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .pf-case-hero {
+      padding-block: 0.5rem 4rem;
+    }
+
+    .pf-case-section {
+      padding-block: 2.5rem;
+    }
+
+    .pf-case-summary-card {
+      padding-block: 2rem;
+    }
+  }
+
+  /* Tablet: case grid keeps 2-col with tighter gap, title scales down */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .pf-case-grid {
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+
+    .pf-case-title {
+      font-size: clamp(2.25rem, 6vw, 4.25rem);
+    }
+
+    .pf-case-detail {
+      font-size: 1rem;
+      line-height: 1.75rem;
+    }
+
+    .pf-case-body h2 {
+      font-size: 1.75rem;
+    }
+
+    .pf-case-flow {
+      padding: 1.25rem;
+    }
+  }
+
   @media (max-width: 1023px) {
     .pf-case-grid {
       grid-template-columns: 1fr;

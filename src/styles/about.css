@@ -384,6 +384,83 @@
     color: var(--muted-foreground);
   }
 
+  /* Tablet: reduce about section top paddings proportionally */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .pf-about-timeline-section {
+      padding-top: 4rem;
+    }
+
+    .pf-about-principles-section {
+      padding-top: 4.5rem;
+    }
+
+    .pf-about-skills-section {
+      padding-top: 6rem;
+    }
+
+    .pf-about-education-section {
+      padding-top: 4.5rem;
+    }
+
+    .pf-about-section-head {
+      margin-bottom: 2.25rem;
+    }
+  }
+
+  /* Tablet: education & principles stay 2-col, timeline keeps side meta, bio spans full width */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .pf-about-bio-col {
+      grid-column: span 1;
+    }
+
+    .pf-about-education-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pf-about-education-cell:nth-child(odd) {
+      border-right: 1px solid var(--border);
+      padding-right: 2.5rem;
+    }
+
+    .pf-about-education-cell:nth-child(even) {
+      padding-left: 2.5rem;
+    }
+
+    .pf-about-principles-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pf-about-principle-cell:nth-child(odd) {
+      border-right: 1px solid var(--border);
+      padding-right: 2.5rem;
+    }
+
+    .pf-about-principle-cell:nth-child(even) {
+      padding-left: 2.5rem;
+    }
+
+    .pf-timeline-row {
+      grid-template-columns: 17rem minmax(0, 1fr);
+    }
+
+    .pf-timeline-meta {
+      padding: 0 2rem 2rem 0;
+    }
+
+    .pf-timeline-content {
+      padding: 0 0 3.5rem 2.5rem;
+    }
+
+    .pf-skill-group {
+      grid-template-columns: 12rem minmax(0, 1fr);
+      padding: 1.25rem 1.75rem;
+    }
+
+    .pf-about-section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    }
+  }
+
   @media (max-width: 1023px) {
     .pf-about-bio-col {
       grid-column: span 1;

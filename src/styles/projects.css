@@ -511,6 +511,70 @@
     color: var(--muted-foreground);
   }
 
+  /* Tablet: projects hero padding */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .pf-projects-hero {
+      padding-block: 3rem 5rem;
+    }
+  }
+
+  /* Tablet: hero stays 12-col grid with adjusted spans, bento 2-col, flagship row-reverse */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .pf-projects-hero-grid {
+      gap: 1.5rem;
+    }
+
+    .pf-projects-hero-main {
+      grid-column: span 8;
+    }
+
+    .pf-projects-subtitle {
+      grid-column: span 4;
+    }
+
+    .pf-projects-title {
+      font-size: clamp(2.2rem, 5vw, 3.75rem);
+    }
+
+    .pf-bento-grid-12 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .pf-col-span-12,
+    .pf-col-span-7,
+    .pf-col-span-5 {
+      grid-column: span 1;
+    }
+
+    .pf-project-card-flagship {
+      grid-column: span 2;
+      flex-direction: row-reverse;
+    }
+
+    .pf-project-card-flagship .pf-project-pane {
+      width: 45%;
+      min-height: 16rem;
+      border-left: 1px solid var(--hairline);
+      border-bottom: 0;
+      padding: 1.5rem;
+    }
+
+    .pf-project-card-flagship .pf-project-body {
+      padding: 1.75rem 2rem;
+    }
+
+    .pf-project-card-flagship .pf-project-title-link {
+      margin-top: auto;
+      font-size: 1.75rem;
+    }
+
+    .pf-projects-endnote {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
   @media (max-width: 1023px) {
     .pf-projects-hero-grid {
       grid-template-columns: 1fr;
