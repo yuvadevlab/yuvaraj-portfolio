@@ -6,7 +6,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { ENGINEERING_PRINCIPLES, EXPERIENCE_TIMELINE } from "@/constants/experience";
+import {
+  EDUCATION_TIMELINE,
+  ENGINEERING_PRINCIPLES,
+  EXPERIENCE_TIMELINE,
+} from "@/constants/experience";
 import { AboutSectionId, PortfolioRoute } from "@/constants/routes";
 import { InteractiveSkillsMatrix } from "@/features/home/components/InteractiveSkillsMatrix";
 import { Breadcrumbs } from "@/features/layout/components/Breadcrumbs";
@@ -58,12 +62,8 @@ export default function AboutPage() {
         <ol className="pf-timeline">
           {EXPERIENCE_TIMELINE.map((entry) => (
             <li key={entry.id} className="pf-timeline-row">
-              <p className="pf-timeline-period">{entry.period}</p>
-              <div className="pf-timeline-content">
-                <span
-                  className={`pf-timeline-dot${entry.isCurrent ? " pf-timeline-dot-current" : ""}`}
-                  aria-hidden="true"
-                />
+              <div className="pf-timeline-meta">
+                <p className="pf-timeline-period">{entry.period}</p>
                 <h3 className="pf-timeline-role">{entry.role}</h3>
                 <p className="pf-timeline-org">
                   {entry.organization}
@@ -71,12 +71,23 @@ export default function AboutPage() {
                     <span className="pf-timeline-current-tag">{ABOUT_COPY.TIMELINE_CURRENT}</span>
                   ) : null}
                 </p>
+              </div>
+              <div className="pf-timeline-content">
+                <span
+                  className={`pf-timeline-dot${entry.isCurrent ? " pf-timeline-dot-current" : ""}`}
+                  aria-hidden="true"
+                />
                 {entry.highlights.length > 0 ? (
                   <ul className="pf-timeline-bullets">
                     {entry.highlights.map((bullet) => (
-                      <li key={bullet}>
+                      <li key={bullet.project ?? bullet.summary}>
                         <span className="pf-timeline-dash" aria-hidden="true" />
-                        {bullet}
+                        <span>
+                          {bullet.project ? (
+                            <strong className="pf-timeline-project">{bullet.project}</strong>
+                          ) : null}
+                          {bullet.summary}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -119,6 +130,23 @@ export default function AboutPage() {
           </div>
         </div>
         <InteractiveSkillsMatrix />
+      </section>
+
+      <section className="pf-about-education-section">
+        <div className="pf-about-section-head">
+          <div>
+            <span className="pf-eyebrow pf-eyebrow-dash">{ABOUT_COPY.EDUCATION_EYEBROW}</span>
+            <h2 className="pf-about-section-title">{ABOUT_COPY.EDUCATION_HEADING}</h2>
+          </div>
+        </div>
+        <div className="pf-about-education-grid">
+          {EDUCATION_TIMELINE.map((item) => (
+            <article key={item.degree} className="pf-about-education-cell">
+              <h3>{item.degree}</h3>
+              <p>{item.institution}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="pf-projects-endnote">

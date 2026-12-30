@@ -138,6 +138,44 @@
     padding-top: 8rem;
   }
 
+  .pf-about-education-section {
+    padding-top: 6rem;
+  }
+
+  .pf-about-education-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+  }
+
+  .pf-about-education-cell {
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pf-about-education-cell:nth-child(odd) {
+    border-right: 1px solid var(--border);
+    padding-right: 2.5rem;
+  }
+
+  .pf-about-education-cell:nth-child(even) {
+    padding-left: 2.5rem;
+  }
+
+  .pf-about-education-cell h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+
+  .pf-about-education-cell p {
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+    color: var(--muted-foreground);
+  }
+
   .pf-about-section-head {
     margin-bottom: 3rem;
     display: flex;
@@ -176,12 +214,18 @@
 
   .pf-timeline-row {
     display: grid;
-    grid-template-columns: 12rem minmax(0, 1fr);
+    grid-template-columns: 19rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .pf-timeline-meta {
+    position: sticky;
+    top: 7rem;
+    padding: 0 2.5rem 2rem 0;
   }
 
   .pf-timeline-period {
     margin: 0;
-    padding-top: 0.25rem;
     font-family: var(--pf-font-mono);
     font-size: 0.75rem;
     color: var(--muted-foreground);
@@ -190,7 +234,7 @@
   .pf-timeline-content {
     position: relative;
     border-left: 1px solid var(--border);
-    padding: 0 0 3rem 3rem;
+    padding: 0 0 3.5rem 3rem;
   }
 
   .pf-timeline-row:last-child .pf-timeline-content {
@@ -214,7 +258,7 @@
   }
 
   .pf-timeline-role {
-    margin: 0;
+    margin: 0.5rem 0 0;
     font-size: 1.5rem;
     font-weight: 600;
     line-height: 1.08;
@@ -237,12 +281,12 @@
   }
 
   .pf-timeline-bullets {
-    margin: 1rem 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
-    max-width: 42rem;
+    max-width: 44rem;
     display: grid;
-    gap: 0.5rem;
+    gap: 0.75rem;
   }
 
   .pf-timeline-bullets li {
@@ -260,6 +304,21 @@
     margin-top: 0.875rem;
     flex-shrink: 0;
     background: var(--teal);
+  }
+
+  .pf-timeline-project {
+    display: inline-block;
+    margin-right: 0.5rem;
+    padding: 0.08rem 0.45rem;
+    border-radius: calc(var(--radius) - 6px);
+    background: var(--teal-soft);
+    border: 1px solid color-mix(in oklab, var(--teal) 28%, transparent);
+    font-family: var(--pf-font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--teal-ink);
+    vertical-align: baseline;
   }
 
   .pf-timeline-tags {
@@ -341,24 +400,28 @@
       grid-template-columns: 1fr;
     }
 
-    .pf-timeline-period {
-      padding: 0 0 0.75rem 2rem;
+    .pf-timeline-meta {
+      position: static;
+      padding: 0 0 1rem 2rem;
     }
 
     .pf-timeline-content {
       padding: 0 0 2.5rem 2rem;
     }
 
-    .pf-about-principles-grid {
+    .pf-about-principles-grid,
+    .pf-about-education-grid {
       grid-template-columns: 1fr;
     }
 
-    .pf-about-principle-cell:nth-child(odd) {
+    .pf-about-principle-cell:nth-child(odd),
+    .pf-about-education-cell:nth-child(odd) {
       border-right: 0;
       padding-right: 0;
     }
 
-    .pf-about-principle-cell:nth-child(even) {
+    .pf-about-principle-cell:nth-child(even),
+    .pf-about-education-cell:nth-child(even) {
       padding-left: 0;
     }
   }

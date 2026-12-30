@@ -22,6 +22,8 @@ export const ABOUT_COPY = {
   PRINCIPLES_HEADING: "Calm systems thinking.",
   SKILLS_EYEBROW: "SKILLS MATRIX",
   SKILLS_HEADING: "Tools in the system.",
+  EDUCATION_EYEBROW: "EDUCATION",
+  EDUCATION_HEADING: "Academic background.",
   CTA_HEADING: "Good systems begin with a useful conversation.",
   CTA_SUBTITLE: "Share the product, platform, or engineering challenge on your mind.",
   CTA_PRIMARY: "Get in touch",
