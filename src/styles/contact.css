@@ -317,6 +317,26 @@
     justify-content: center;
   }
 
+  /* Tablet: contact stays 2-col with adjusted ratio, form row stays 2-col */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .pf-contact-grid {
+      grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+      gap: 2rem;
+    }
+
+    .pf-form-row-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pf-channel-card {
+      padding: 1.25rem;
+    }
+
+    .pf-form-card {
+      padding: 2rem;
+    }
+  }
+
   @media (max-width: 1023px) {
     .pf-contact-grid {
       grid-template-columns: 1fr;

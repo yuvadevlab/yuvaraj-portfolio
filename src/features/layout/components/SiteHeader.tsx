@@ -48,6 +48,7 @@ export function SiteHeader() {
               className={`pf-nav-link${isRouteActive(item.href) ? " pf-nav-link-active" : ""}`}
             >
               {item.label}
+              <span className="pf-nav-route">{item.href}</span>
             </Link>
           ))}
         </nav>
@@ -82,6 +83,7 @@ export function SiteHeader() {
             onClick={() => setMenuOpen(false)}
           >
             {item.label}
+            <span className="pf-nav-route">{item.href}</span>
           </Link>
         ))}
       </nav>

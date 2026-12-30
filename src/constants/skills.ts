@@ -90,6 +90,22 @@ export const SKILLS_MATRIX: readonly SkillGroup[] = [
         name: "CSS cascade layers",
         projects: [ProjectSlug.DEVLAB_SHARED, ProjectSlug.DEVLAB_PORTAL],
       },
+      {
+        name: "Micro-frontends",
+        projects: [],
+      },
+      {
+        name: "Vitest",
+        projects: [],
+      },
+      {
+        name: "Jest",
+        projects: [],
+      },
+      {
+        name: "Playwright",
+        projects: [],
+      },
     ],
   },
   {
@@ -107,6 +123,10 @@ export const SKILLS_MATRIX: readonly SkillGroup[] = [
       {
         name: "FastAPI",
         projects: [ProjectSlug.QUANT_AI],
+      },
+      {
+        name: ".NET",
+        projects: [],
       },
       {
         name: "GraphQL",
@@ -147,6 +167,10 @@ export const SKILLS_MATRIX: readonly SkillGroup[] = [
         projects: [ProjectSlug.FIN_AI, ProjectSlug.QUANT_AI, ProjectSlug.DEVLAB_AI_STUDIO],
       },
       {
+        name: "RAG / Vector search",
+        projects: [],
+      },
+      {
         name: "BYOK patterns",
         projects: [ProjectSlug.DEVLAB_AI_STUDIO],
       },
@@ -171,6 +195,14 @@ export const SKILLS_MATRIX: readonly SkillGroup[] = [
           ProjectSlug.FIN_AI,
           ProjectSlug.QUANT_AI,
         ],
+      },
+      {
+        name: "Kubernetes",
+        projects: [],
+      },
+      {
+        name: "Auth0",
+        projects: [],
       },
       {
         name: "Terraform",

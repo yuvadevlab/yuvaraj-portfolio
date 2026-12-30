@@ -10,6 +10,7 @@
     --pf-font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 
     --radius: 0.75rem;
+    --spacing: 0.25rem;
     --background: oklch(98.2% 0.003 200);
     --surface: oklch(96.4% 0.005 210);
     --card: oklch(99.8% 0.001 200);
@@ -71,6 +72,11 @@
     --pf-radius-pill: 9999px;
     --pf-ease: var(--ease-crisp);
     --pf-container: 1200px;
+
+    /* Responsive breakpoints matched to Lovable device tiers */
+    --pf-bp-mobile: 639px;
+    --pf-bp-tablet: 1023px;
+    --pf-bp-laptop: 1024px;
   }
 
   :root.dark {

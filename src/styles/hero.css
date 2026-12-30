@@ -576,6 +576,83 @@
     }
   }
 
+  /* Tablet: hero grid stays 2-col until 1023px, signal band uses 3 columns */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .pf-hero-section {
+      padding-block: 3.5rem 4rem;
+    }
+
+    .pf-hero-grid {
+      gap: 2.5rem;
+    }
+
+    .pf-hero-title {
+      font-size: clamp(2.9rem, 7.2vw, 5.5rem);
+    }
+
+    .pf-hero-subtitle {
+      max-width: 32rem;
+      font-size: 1rem;
+      line-height: 1.75rem;
+    }
+
+    .pf-signal-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pf-signal-item {
+      padding: 1.75rem 1.5rem;
+      border-bottom: none;
+      border-right: 1px solid var(--pf-border);
+    }
+
+    .pf-signal-item:first-child {
+      padding-left: 1.5rem;
+    }
+
+    .pf-signal-item:last-child {
+      border-right: none;
+      padding-right: 1.5rem;
+    }
+
+    .pf-signal-item:nth-child(3n) {
+      border-right: none;
+    }
+
+    .pf-signal-value {
+      font-size: 2.25rem;
+    }
+
+    .pf-cap-layout {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .pf-cap-sticky {
+      position: static;
+    }
+
+    .pf-cta-banner {
+      padding-block: 4rem;
+      padding-inline: 2rem;
+    }
+
+    .pf-cta-actions {
+      flex-direction: row;
+    }
+
+    .pf-cta-inner h2 {
+      max-width: 28rem;
+    }
+  }
+
+  /* Tablet: section padding */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .pf-section {
+      padding-block: 4rem;
+    }
+  }
+
   @media (max-width: 1023px) {
     .pf-hero-grid,
     .pf-cap-layout {
