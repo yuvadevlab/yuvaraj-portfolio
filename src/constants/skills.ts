@@ -110,7 +110,7 @@ export const SKILLS_MATRIX: readonly SkillGroup[] = [
       },
       {
         name: "GraphQL",
-        projects: [],
+        projects: [ProjectSlug.DEVLAB_PORTAL],
       },
       {
         name: "PostgreSQL",
